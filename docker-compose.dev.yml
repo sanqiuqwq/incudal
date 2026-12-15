@@ -31,8 +31,7 @@
       - pnpm_store:/root/.local/share/pnpm/store
     command: >
       sh -lc "
-      corepack enable &&
-      corepack prepare pnpm@9.14.2 --activate &&
+      npm install -g pnpm@9.14.2 &&
       pnpm install &&
       pnpm --filter server exec prisma migrate deploy &&
       pnpm exec concurrently

@@ -89,8 +89,7 @@ cd /opt/incudal
 ### 方式三：源码 / 开发模式
 
 ```bash
-corepack enable
-corepack prepare pnpm@9.14.2 --activate
+npm install -g pnpm@9.14.2
 pnpm install
 
 # 本地开发（后端 8888，前端 43173，热更新）

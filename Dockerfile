@@ -4,7 +4,7 @@
 
 # Stage 1: 依赖安装
 FROM node:26-alpine AS deps
-RUN corepack enable && corepack prepare pnpm@9 --activate
+RUN npm install -g pnpm@9.14.2
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -18,7 +18,7 @@ RUN pnpm rebuild esbuild
 
 # Stage 2: 构建前端
 FROM node:26-alpine AS builder-client
-RUN corepack enable && corepack prepare pnpm@9 --activate
+RUN npm install -g pnpm@9.14.2
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
@@ -30,7 +30,7 @@ RUN pnpm --filter client build
 
 # Stage 3: 构建后端
 FROM node:26-alpine AS builder-server
-RUN corepack enable && corepack prepare pnpm@9 --activate
+RUN npm install -g pnpm@9.14.2
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules

@@ -71,8 +71,7 @@ Required for local development:
 Initial install:
 
 ```bash
-corepack enable
-corepack prepare pnpm@9.14.2 --activate
+npm install -g pnpm@9.14.2
 pnpm install
 ```
 
