@@ -1283,13 +1283,18 @@ export async function generateOAuthState(mode: 'login' | 'bind', redirect: strin
     return `${payload}.${signature}`
 }
 
-// 已使用的 nonce 集合（防止重放攻击）
-const usedNonces = new Set<string>()
+// 已使用的 nonce 集合（防止重放攻击），值为该 nonce 的过期时间
+const usedNonces = new Map<string, number>()
 
-// 定期清理过期 nonce（每10分钟）
+// 定期清理已过期的 nonce（保留仍在有效期内的记录，避免提前放行重放）
 setInterval(() => {
-    usedNonces.clear()
-}, 10 * 60 * 1000)
+    const now = Date.now()
+    for (const [nonce, expiresAt] of usedNonces) {
+        if (expiresAt <= now) {
+            usedNonces.delete(nonce)
+        }
+    }
+}, 10 * 60 * 1000).unref()
 
 /**
  * 验证并消费 OAuth State
@@ -1328,7 +1333,7 @@ export async function verifyAndConsumeOAuthState(stateToken: string): Promise<OA
         }
 
         // 标记 nonce 已使用
-        usedNonces.add(data.nonce)
+        usedNonces.set(data.nonce, data.timestamp + OAUTH_STATE_TTL_MS)
 
         return data
     } catch {
@@ -1527,13 +1532,18 @@ export interface OAuthLoginCodeData {
 // OAuth 登录码有效期（60秒）
 const OAUTH_LOGIN_CODE_TTL_MS = 60 * 1000
 
-// 已使用的登录码 nonce 集合（防止重放攻击）
-const usedLoginCodeNonces = new Set<string>()
+// 已使用的登录码 nonce 集合（防止重放攻击），值为该 nonce 的过期时间
+const usedLoginCodeNonces = new Map<string, number>()
 
-// 定期清理过期 nonce（每2分钟）
+// 定期清理已过期的 nonce（保留仍在有效期内的记录，避免提前放行重放）
 setInterval(() => {
-    usedLoginCodeNonces.clear()
-}, 2 * 60 * 1000)
+    const now = Date.now()
+    for (const [nonce, expiresAt] of usedLoginCodeNonces) {
+        if (expiresAt <= now) {
+            usedLoginCodeNonces.delete(nonce)
+        }
+    }
+}, 2 * 60 * 1000).unref()
 
 /**
  * 生成 OAuth 一次性登录码
@@ -1599,7 +1609,7 @@ export function verifyAndConsumeOAuthLoginCode(code: string): OAuthLoginCodeData
         }
 
         // 标记 nonce 已使用
-        usedLoginCodeNonces.add(data.nonce)
+        usedLoginCodeNonces.set(data.nonce, data.timestamp + OAUTH_LOGIN_CODE_TTL_MS)
 
         return data
     } catch {

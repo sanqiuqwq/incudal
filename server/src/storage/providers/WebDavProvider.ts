@@ -52,7 +52,7 @@ export class WebDavProvider implements IStorageProvider {
         const writeStream = this.client.createWriteStream(remotePath)
 
         return new Promise((resolve, reject) => {
-            fileStream.pipe(writeStream)
+            fileStream.pipe(writeStream as unknown as NodeJS.WritableStream)
             writeStream.on('finish', resolve)
             writeStream.on('error', reject)
             fileStream.on('error', reject)

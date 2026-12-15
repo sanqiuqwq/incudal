@@ -2,6 +2,39 @@
 
 Guidance for AI coding agents working on Incudal.
 
+## 维护状态与依赖策略
+
+- 上游 `qwer-xyz/incudal` 已于 2026-06-26 归档（`archived`），本仓库是继续维护的分支。上游不会再发安全补丁，**不要假设依赖版本会由上游跟进**。
+- 漏洞处理顺序：优先升级直接依赖到已修复版本；无直接依赖可用时，才在根 `package.json` 的 `pnpm.overrides` 增加传递依赖补丁；上游发布修复后应升级直接依赖并删除对应 override。
+- 新增 override 时必须同时在本节表格登记原因与对应安全公告。
+
+| Override | 固定版本 | 原因 |
+| --- | --- | --- |
+| `fast-xml-parser` | `^5.12.1` | 由 `@types/nodemailer` → `@aws-sdk/xml-builder` 引入；5.2.5 命中 XML 实体注入（GHSA-m7jm-9gc2-mpf2）等 9 条公告 |
+| `rollup` | `^4.59.0` | GHSA-mw96-cpmx-2vgc 等打包工具链漏洞 |
+| `postcss-selector-parser` | `^6.1.5` | AST 递归 DoS（GHSA-w9m9-85wc-3x92、GHSA-rj75-hqrm-r3gf） |
+| `browserslist` | `^4.28.7` | GHSA-73wf-gq98-2v4g、GHSA-c83g-rgw3-j3cx |
+| `js-yaml` | `^4.3.2` | 4.1.1 命中 4 条公告（GHSA-5p4m-2wfm-xmqj、GHSA-52cp-r559-cp3m 等） |
+| `cross-spawn` | `^7.1.1` | Windows 批处理命令注入（GHSA-ghv9-86vm-4v8m）及 2 条高危 |
+| `effect` | `^3.22.1` | 经 Prisma 7（`@prisma/config`）传入（GHSA-7589-6fvf-x4pw 等） |
+| `@humanfs/node` | `^0.16.8` | GHSA-p498-v437-472g |
+| `brace-expansion@1` / `@2` | `1.1.21` / `2.1.7` | ReDoS 系列，按大版本分别固定 |
+| `minimatch@3` / `@9` / `@11` | `3.1.4` / `9.0.7` / `11.0.10` | glob 匹配 DoS；注意 9.x 分支官方仅部分修复，完整修复在 11.0.8+ |
+| `ajv@6` / `@8` | `6.14.0` / `8.18.0` | GHSA-2g4f-4pwh-qvx6 |
+
+**已知未修复（上游无补丁）**：
+
+- `vue-i18n@11.5.1` 的 locale 原型污染（GHSA-mp7h-j8pr-w35w，影响 >= 7.0.0 全部版本）。调用 `mergeLocaleMessage`、`mergeDateTimeFormat`、`mergeNumberFormat` 时不得传入用户可控的 `locale`。
+
+**依赖改动后的验证流程**：
+
+```bash
+pnpm install                     # 重建 pnpm-lock.yaml
+pnpm --filter server type-check
+pnpm --filter client type-check
+pnpm build
+```
+
 ## Project Overview
 
 Incudal is an Incus-based LXC/KVM NAT VPS sales, delivery, and management panel.

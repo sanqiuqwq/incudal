@@ -950,14 +950,14 @@ export default async function proxySitesRoutes(fastify: FastifyInstance) {
           // 获取颁发者信息
           const issuerParts: string[] = []
           if (cert.issuer) {
-            if (cert.issuer.O) issuerParts.push(cert.issuer.O)
-            if (cert.issuer.CN) issuerParts.push(cert.issuer.CN)
+            if (cert.issuer.O) issuerParts.push(Array.isArray(cert.issuer.O) ? cert.issuer.O.join(', ') : cert.issuer.O)
+            if (cert.issuer.CN) issuerParts.push(Array.isArray(cert.issuer.CN) ? cert.issuer.CN.join(', ') : cert.issuer.CN)
           }
 
           resolve({
             valid: isValid,
             issuer: issuerParts.join(' - ') || 'Unknown',
-            subject: cert.subject.CN || site.domain,
+            subject: (Array.isArray(cert.subject.CN) ? cert.subject.CN[0] : cert.subject.CN) || site.domain,
             validFrom: validFrom.toISOString(),
             validTo: validTo.toISOString(),
             daysRemaining

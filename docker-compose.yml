@@ -39,7 +39,7 @@ services:
     restart: unless-stopped
 
   db:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       - POSTGRES_USER=${POSTGRES_USER:-incudal}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     command: redis-server --requirepass ${REDIS_PASSWORD:-}
     volumes:
       - redis_data:/data

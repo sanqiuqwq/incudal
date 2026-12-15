@@ -94,18 +94,18 @@ export async function registerStaticServer(
   await fastify.register(fastifyStatic, {
     root: clientDistPath,
     prefix: '/',
-    setHeaders: (res, pathName) => {
+    setHeaders: (reply, pathName) => {
       try {
         if (pathName.endsWith('.js')) {
-          res.setHeader('Content-Type', 'application/javascript; charset=utf-8')
+          reply.header('Content-Type', 'application/javascript; charset=utf-8')
         } else if (pathName.endsWith('.css')) {
-          res.setHeader('Content-Type', 'text/css; charset=utf-8')
+          reply.header('Content-Type', 'text/css; charset=utf-8')
         } else if (pathName.endsWith('.html')) {
-          res.setHeader('Content-Type', 'text/html; charset=utf-8')
-          res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')
+          reply.header('Content-Type', 'text/html; charset=utf-8')
+          reply.header('Cache-Control', 'no-cache, no-store, must-revalidate')
         }
         if (!pathName.endsWith('.html')) {
-          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+          reply.header('Cache-Control', 'public, max-age=31536000, immutable')
         }
       } catch (error) {
         // 忽略设置响应头时的错误

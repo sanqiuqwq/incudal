@@ -1,6 +1,6 @@
 ﻿services:
   dev:
-    image: node:22-alpine
+    image: node:26-alpine
     working_dir: /workspace
     ports:
       - "43173:43173"
@@ -49,7 +49,7 @@
         condition: service_started
 
   db:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       - POSTGRES_USER=incudal
       - POSTGRES_PASSWORD=incudal_dev_password
@@ -63,7 +63,7 @@
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     volumes:
       - redis_data_dev:/data
 
