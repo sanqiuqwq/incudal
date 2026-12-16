@@ -1951,14 +1951,14 @@ async function confirmBatchDestroy(): Promise<void> {
           <article
             v-for="instance in instances"
             :key="instance.id"
-            class="group relative overflow-hidden rounded-2xl border transition-colors duration-200"
+            class="group spotlight-card relative overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-0.5"
             :class="[
               instance.status?.toLowerCase() === 'creating' ? 'creating-card' : '',
               recentlyOrderedInstanceId === instance.id ? (themeStore.isDark ? 'is-order-feedback-dark' : 'is-order-feedback-light') : '',
-              selectedIds.has(instance.id) ? (themeStore.isDark ? 'ring-1 ring-blue-500/40' : 'ring-1 ring-blue-500/30') : '',
+              selectedIds.has(instance.id) ? (themeStore.isDark ? 'ring-1 ring-brand-500/40' : 'ring-1 ring-brand-500/30') : '',
               themeStore.isDark
-                ? 'border-gray-800 bg-gray-950 hover:border-gray-700'
-                : 'border-gray-200 bg-white hover:border-gray-300 hover:shadow-sm'
+                ? 'border-gray-800 bg-gray-950/80 hover:border-brand-500/40'
+                : 'border-gray-200 bg-white hover:border-brand-400/50 hover:shadow-md'
             ]"
           >
             <div class="flex h-full flex-col p-3.5">

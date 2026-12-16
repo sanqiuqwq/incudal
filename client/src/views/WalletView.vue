@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 import { useRouter, useRoute } from 'vue-router'
 import api from '@/api'
 import { useToast } from '@/stores/toast'
-import { useThemeStore } from '@/stores/theme'
 import { useConfigStore } from '@/stores/config'
 import TermsOfServiceModal from '@/components/TermsOfServiceModal.vue'
 import { freeSiteCopy } from '@/utils/freeSiteFun'
@@ -14,7 +13,6 @@ const { t } = useI18n()
 const toast = useToast()
 const router = useRouter()
 const route = useRoute()
-const themeStore = useThemeStore()
 const configStore = useConfigStore()
 
 type WalletTab = 'balance' | 'logs' | 'records' | 'aff'
@@ -1093,8 +1091,7 @@ function formatTransferAmount() {
     <!-- 顶部胶囊 Tabs -->
     <div class="mb-4 flex justify-center overflow-x-auto pb-1 sm:mb-5">
       <div
-        class="inline-flex max-w-full min-w-max rounded-full p-1"
-        :class="themeStore.isDark ? 'bg-gray-800' : 'bg-gray-100'"
+        class="inline-flex max-w-full min-w-max rounded-full border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl"
         role="tablist"
         :aria-label="$t('wallet.title')"
       >
@@ -1106,12 +1103,8 @@ function formatTransferAmount() {
           :aria-selected="activeTab === tab.key"
           class="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 focus-visible:outline-none sm:px-5"
           :class="activeTab === tab.key
-            ? themeStore.isDark
-              ? 'bg-white text-gray-900 shadow-lg'
-              : 'bg-gray-900 text-white shadow-lg'
-            : themeStore.isDark
-              ? 'text-gray-400 hover:text-gray-200'
-              : 'text-gray-600 hover:text-gray-900'"
+            ? 'bg-aurora-gradient text-white shadow-[0_10px_28px_-14px_rgba(124,92,255,0.9)]'
+            : 'text-themed-muted hover:text-themed'"
           @click="switchTab(tab.key)"
         >
           {{ tab.label }}
@@ -1121,7 +1114,7 @@ function formatTransferAmount() {
 
     <!-- 账户余额 TAB -->
     <div v-show="activeTab === 'balance'" class="space-y-6">
-      <div class="card rounded-[28px] border border-zinc-200/80 bg-white/95 p-6 shadow-[0_24px_80px_-56px_rgba(15,23,42,0.32)] dark:border-white/10 dark:bg-zinc-950/60 sm:p-8">
+      <div class="card spotlight-card relative overflow-hidden rounded-[28px] p-6 sm:p-8">
         <div v-if="loading" class="animate-pulse space-y-6">
           <div class="h-3 w-24 rounded bg-themed-secondary"></div>
           <div class="h-16 w-64 rounded bg-themed-secondary"></div>
@@ -1135,7 +1128,7 @@ function formatTransferAmount() {
               <div class="text-xs font-medium uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400">
                 {{ configStore.freeSiteMode ? freeSiteCopy.walletCurrentBalance : $t('wallet.currentBalance') }}
               </div>
-              <div class="mt-4 text-5xl font-semibold tracking-[-0.05em] text-zinc-950 tabular-nums dark:text-zinc-50 sm:text-6xl">
+              <div class="gradient-text mt-4 inline-block text-5xl font-semibold tracking-[-0.05em] tabular-nums sm:text-6xl">
                 {{ formatMoney(balance.balance) }}
               </div>
               <p class="mt-4 max-w-2xl text-sm leading-6 text-themed-muted">
@@ -1603,7 +1596,7 @@ function formatTransferAmount() {
       </div>
 
       <template v-else-if="affStatus && affStatus.activated">
-        <div class="card rounded-[28px] border border-zinc-200/80 bg-white/95 p-6 shadow-[0_24px_80px_-56px_rgba(15,23,42,0.32)] dark:border-white/10 dark:bg-zinc-950/60 sm:p-8">
+        <div class="card spotlight-card relative overflow-hidden rounded-[28px] p-6 sm:p-8">
           <div class="flex flex-col gap-6">
             <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div class="min-w-0 flex-1">

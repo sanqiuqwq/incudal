@@ -677,13 +677,13 @@ function formatDateShort(dateString: string) {
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 class="text-2xl font-bold tracking-tight text-themed">
             {{ viewMode === 'detail' ? t('tickets.ticketDetails') : viewMode === 'create' ? t('tickets.newTicket') : t('tickets.title') }}
           </h1>
         </div>
         
         <!-- 管理员不显示"创建工单"按钮 -->
-        <button v-if="viewMode === 'list' && !authStore.isAdmin && configStore.ticketEnabled" class="flex items-center gap-2 px-4 py-2 bg-black dark:bg-white text-white dark:text-black rounded-lg hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors text-sm font-medium" @click="openCreateForm">
+        <button v-if="viewMode === 'list' && !authStore.isAdmin && configStore.ticketEnabled" class="btn-primary" @click="openCreateForm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
           </svg>
@@ -696,13 +696,13 @@ function formatDateShort(dateString: string) {
         <!-- Tabs -->
         <div class="flex border-b border-gray-200 dark:border-gray-700 mb-6">
           <!-- 普通用户显示"我的工单"标签，管理员不显示 -->
-          <button v-if="!authStore.isAdmin" :class="['px-4 py-3 text-sm font-medium border-b-2 transition-colors', activeTab === 'my' ? 'border-black dark:border-white text-gray-900 dark:text-white' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300']" @click="switchTab('my')">
+          <button v-if="!authStore.isAdmin" :class="['px-4 py-3 text-sm font-medium border-b-2 transition-colors', activeTab === 'my' ? 'border-brand-500 text-themed' : 'border-transparent text-themed-muted hover:text-themed']" @click="switchTab('my')">
             {{ t('tickets.myTickets') }}
             <span v-if="pendingCount.userTickets > 0" class="ml-2 px-2 py-0.5 text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-full">
               {{ pendingCount.userTickets }}
             </span>
           </button>
-          <button v-if="isHostOwner" :class="['px-4 py-3 text-sm font-medium border-b-2 transition-colors', activeTab === 'host' ? 'border-black dark:border-white text-gray-900 dark:text-white' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300']" @click="switchTab('host')">
+          <button v-if="isHostOwner" :class="['px-4 py-3 text-sm font-medium border-b-2 transition-colors', activeTab === 'host' ? 'border-brand-500 text-themed' : 'border-transparent text-themed-muted hover:text-themed']" @click="switchTab('host')">
             {{ t('tickets.hostTickets') }}
             <span v-if="pendingCount.hostTickets > 0" class="ml-2 px-2 py-0.5 text-xs bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded-full">
               {{ pendingCount.hostTickets }}
@@ -714,13 +714,13 @@ function formatDateShort(dateString: string) {
         <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
           <!-- Status Filter - 分段按钮组 -->
           <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 flex-shrink-0">
-            <div class="inline-flex items-center gap-1 p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+            <div class="inline-flex items-center gap-1 rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl">
               <button
                 :class="[
                   'px-3 py-1.5 text-sm font-medium rounded-md transition-all whitespace-nowrap',
                   statusFilter === 'active'
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                    ? 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]'
+                    : 'text-themed-muted hover:text-themed'
                 ]"
                 @click="statusFilter = 'active'"
               >
@@ -732,8 +732,8 @@ function formatDateShort(dateString: string) {
                 :class="[
                   'px-3 py-1.5 text-sm font-medium rounded-md transition-all whitespace-nowrap',
                   statusFilter === status
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                    ? 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]'
+                    : 'text-themed-muted hover:text-themed'
                 ]"
                 @click="statusFilter = status"
               >
@@ -743,8 +743,8 @@ function formatDateShort(dateString: string) {
                 :class="[
                   'px-3 py-1.5 text-sm font-medium rounded-md transition-all whitespace-nowrap',
                   statusFilter === 'all'
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                    ? 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]'
+                    : 'text-themed-muted hover:text-themed'
                 ]"
                 @click="statusFilter = 'all'"
               >
@@ -754,15 +754,15 @@ function formatDateShort(dateString: string) {
           </div>
 
           <div v-if="activeTab === 'host' && authStore.isAdmin" class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 flex-shrink-0">
-            <div class="inline-flex items-center gap-1 p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+            <div class="inline-flex items-center gap-1 rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl">
               <button
                 v-for="sourceType in ['all', 'user', 'official', 'hosted']"
                 :key="sourceType"
                 :class="[
                   'px-3 py-1.5 text-sm font-medium rounded-md transition-all whitespace-nowrap',
                   hostTicketSourceFilter === sourceType
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                    ? 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]'
+                    : 'text-themed-muted hover:text-themed'
                 ]"
                 @click="hostTicketSourceFilter = sourceType as HostTicketSourceType"
               >
