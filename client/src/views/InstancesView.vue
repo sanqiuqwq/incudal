@@ -2229,12 +2229,12 @@ async function confirmBatchDestroy(): Promise<void> {
       </div>
     </template>
 
-    <div v-if="!loading && instances.length > 0" class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-themed-muted">
+    <div v-if="!loading && instances.length > 0" class="pagination text-sm text-themed-muted">
       <span>{{ $t('instance.totalRecords', { count: total }) }} · {{ page }} / {{ totalPages }}</span>
       <div class="flex items-center gap-2">
         <button
           :disabled="page <= 1"
-          class="btn-ghost btn-sm"
+          class="pagination-btn"
           @click="goToPage(page - 1)"
         >
           {{ $t('common.prevPage') }}
@@ -2242,7 +2242,7 @@ async function confirmBatchDestroy(): Promise<void> {
         <span class="min-w-[84px] text-center">{{ page }} / {{ totalPages }}</span>
         <button
           :disabled="page >= totalPages"
-          class="btn-ghost btn-sm"
+          class="pagination-btn"
           @click="goToPage(page + 1)"
         >
           {{ $t('common.nextPage') }}

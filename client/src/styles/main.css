@@ -1576,3 +1576,128 @@ textarea.input {
   border-top: 1px solid var(--border-color);
 }
 
+/* ============================================================
+   表格与列表体系
+   元素级样式：统一全站数据表格，无需逐页改类名
+   ============================================================ */
+
+/* 表格外壳：圆角 + 玻璃 + 横向滚动 */
+.table-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+table:not(.no-theme) {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+table:not(.no-theme) thead th {
+  padding: 0.625rem 1rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-tertiary);
+  background: rgba(148, 148, 184, 0.07);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dark table:not(.no-theme) thead th {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+table:not(.no-theme) thead th:first-child {
+  padding-left: 1.125rem;
+}
+
+table:not(.no-theme) thead th:last-child {
+  padding-right: 1.125rem;
+}
+
+table:not(.no-theme) tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+table:not(.no-theme) tbody td:first-child {
+  padding-left: 1.125rem;
+}
+
+table:not(.no-theme) tbody td:last-child {
+  padding-right: 1.125rem;
+}
+
+table:not(.no-theme) tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+table:not(.no-theme) tbody tr:hover td {
+  background: rgba(124, 92, 255, 0.06);
+}
+
+table:not(.no-theme) tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* 表格行选中态 */
+table:not(.no-theme) tbody tr[data-active='true'] td,
+table:not(.no-theme) tbody tr.is-active td {
+  background: rgba(124, 92, 255, 0.10);
+}
+
+/* 分页条 */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  border-color: rgba(124, 92, 255, 0.45);
+  color: var(--text-primary);
+}
+
+.pagination-btn[data-active='true'],
+.pagination-btn.is-active {
+  background-image: linear-gradient(115deg, #7c5cff, #4f7cff 60%, #22d3ee);
+  border-color: transparent;
+  color: #fff;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+

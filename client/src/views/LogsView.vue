@@ -201,7 +201,7 @@ onMounted(async () => {
     <!-- Logs Table -->
     <SkeletonLoader v-if="loading" type="table" />
 
-    <div v-else class="card">
+    <div v-else class="card table-shell">
       <div class="overflow-auto" style="max-height: 65vh">
         <table class="w-full min-w-[800px]">
           <thead class="sticky top-0 z-10" :class="themeStore.isDark ? 'bg-gray-900' : 'bg-white'">
