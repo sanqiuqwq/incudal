@@ -452,13 +452,9 @@ function getBatchRenewMonthsLabel(months: number): string {
 function getInstanceLayoutButtonClass(mode: InstanceLayoutMode): string {
   const active = instanceLayoutMode.value === mode
   if (active) {
-    return themeStore.isDark
-      ? 'bg-white text-gray-900 shadow-sm'
-      : 'bg-gray-900 text-white shadow-sm'
+    return 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]'
   }
-  return themeStore.isDark
-    ? 'text-gray-400 hover:text-gray-100'
-    : 'text-gray-500 hover:text-gray-900'
+  return 'text-themed-muted hover:text-themed'
 }
 
 function formatDate(value: string | null | undefined): string {
@@ -1207,8 +1203,7 @@ async function confirmBatchDestroy(): Promise<void> {
       </div>
       <div class="hidden sm:flex flex-wrap items-center gap-3 xl:justify-end">
         <div
-          class="inline-flex items-center rounded-xl border p-0.5"
-          :class="themeStore.isDark ? 'border-gray-800 bg-gray-950/70' : 'border-gray-200 bg-gray-50/80'"
+          class="inline-flex items-center rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl"
         >
           <button
             type="button"
