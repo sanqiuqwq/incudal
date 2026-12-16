@@ -6,6 +6,8 @@ import api from '@/api'
 import { useToast } from '@/stores/toast'
 import { translateError } from '@/utils/errorHandler'
 import type { AdminCreateUserRequest, AdminCreateUserResponse } from '@/types/api'
+import FormSection from '@/components/ui/FormSection.vue'
+import FormField from '@/components/ui/FormField.vue'
 
 type UserRole = 'admin' | 'user'
 type UserStatus = 'active' | 'banned'
@@ -163,13 +165,13 @@ function resetForm(): void {
       </div>
     </div>
 
-    <div v-if="!result" class="card p-5 sm:p-6">
+    <FormSection v-if="!result">
       <form class="space-y-6" @submit.prevent="submitCreateUser">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div>
-            <label class="mb-2 block text-sm font-medium text-themed">
-              {{ t('admin.users.createUserPage.username') }}
-            </label>
+        <div class="form-grid">
+          <FormField
+            :label="t('admin.users.createUserPage.username')"
+            :hint="t('admin.users.createUserPage.usernameHint')"
+          >
             <input
               v-model="form.username"
               type="text"
@@ -178,13 +180,9 @@ function resetForm(): void {
               maxlength="32"
               :placeholder="t('admin.users.createUserPage.usernamePlaceholder')"
             />
-            <p class="mt-1.5 text-xs text-themed-muted">{{ t('admin.users.createUserPage.usernameHint') }}</p>
-          </div>
+          </FormField>
 
-          <div>
-            <label class="mb-2 block text-sm font-medium text-themed">
-              {{ t('admin.users.createUserPage.email') }}
-            </label>
+          <FormField :label="t('admin.users.createUserPage.email')">
             <input
               v-model="form.email"
               type="email"
@@ -192,33 +190,27 @@ function resetForm(): void {
               autocomplete="off"
               :placeholder="t('admin.users.createUserPage.emailPlaceholder')"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label class="mb-2 block text-sm font-medium text-themed">
-              {{ t('admin.users.role') }}
-            </label>
+          <FormField :label="t('admin.users.role')">
             <select v-model="form.role" class="input">
               <option value="user">{{ t('admin.users.user') }}</option>
               <option value="admin">{{ t('admin.users.admin') }}</option>
             </select>
-          </div>
+          </FormField>
 
-          <div>
-            <label class="mb-2 block text-sm font-medium text-themed">
-              {{ t('admin.users.status') }}
-            </label>
+          <FormField
+            :label="t('admin.users.status')"
+            :hint="form.status === 'banned' ? t('admin.users.createUserPage.bannedHint') : ''"
+          >
             <select v-model="form.status" class="input">
               <option value="active">{{ t('admin.users.active') }}</option>
               <option value="banned">{{ t('admin.users.banned') }}</option>
             </select>
-            <p v-if="form.status === 'banned'" class="mt-1.5 text-xs text-themed-muted">
-              {{ t('admin.users.createUserPage.bannedHint') }}
-            </p>
-          </div>
+          </FormField>
         </div>
 
-        <div class="rounded-lg bg-themed-secondary/50 p-4">
+        <div class="rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass-strong)] p-4">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div class="text-sm font-medium text-themed">{{ t('admin.users.createUserPage.verifyEmail') }}</div>
@@ -229,7 +221,7 @@ function resetForm(): void {
               role="switch"
               :aria-checked="form.verifyEmail"
               class="relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
-              :class="form.verifyEmail ? 'bg-green-500' : 'bg-gray-400 dark:bg-gray-500'"
+              :class="form.verifyEmail ? 'bg-aurora-gradient' : 'bg-gray-400/70 dark:bg-gray-600'"
               @click="form.verifyEmail = !form.verifyEmail"
             >
               <span
@@ -240,22 +232,19 @@ function resetForm(): void {
           </div>
 
           <div v-if="form.verifyEmail" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto] md:items-end">
-            <div>
-              <label class="mb-2 block text-sm font-medium text-themed">
-                {{ t('admin.users.createUserPage.emailCode') }}
-              </label>
+            <FormField
+              :label="t('admin.users.createUserPage.emailCode')"
+              :hint="formattedCodeExpiresAt ? t('admin.users.createUserPage.codeExpiresAt', { time: formattedCodeExpiresAt }) : ''"
+            >
               <input
                 v-model="form.emailCode"
                 type="text"
                 inputmode="numeric"
                 maxlength="6"
-                class="input"
+                class="input tracking-[0.3em]"
                 :placeholder="t('admin.users.createUserPage.emailCodePlaceholder')"
               />
-              <p v-if="formattedCodeExpiresAt" class="mt-1.5 text-xs text-themed-muted">
-                {{ t('admin.users.createUserPage.codeExpiresAt', { time: formattedCodeExpiresAt }) }}
-              </p>
-            </div>
+            </FormField>
             <button
               type="button"
               class="btn-secondary justify-center"
@@ -272,7 +261,7 @@ function resetForm(): void {
           </div>
         </div>
 
-        <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <div class="form-actions flex-col-reverse sm:flex-row">
           <button type="button" class="btn-secondary justify-center" @click="router.push({ name: 'admin-users' })">
             {{ t('common.cancel') }}
           </button>
@@ -285,9 +274,9 @@ function resetForm(): void {
           </button>
         </div>
       </form>
-    </div>
+    </FormSection>
 
-    <div v-else class="card p-5 sm:p-6">
+    <FormSection v-else>
       <div class="mb-5 flex items-start gap-3">
         <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -305,21 +294,21 @@ function resetForm(): void {
       </div>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="rounded-lg bg-themed-secondary/50 p-4">
+        <div class="rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-4">
           <div class="text-xs text-themed-muted">{{ t('admin.users.createUserPage.username') }}</div>
           <div class="mt-1 font-medium text-themed">{{ result.user.username }}</div>
         </div>
-        <div class="rounded-lg bg-themed-secondary/50 p-4">
+        <div class="rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-4">
           <div class="text-xs text-themed-muted">{{ t('admin.users.createUserPage.email') }}</div>
           <div class="mt-1 break-all font-medium text-themed">{{ result.user.email }}</div>
         </div>
-        <div class="rounded-lg bg-themed-secondary/50 p-4">
+        <div class="rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-4">
           <div class="text-xs text-themed-muted">{{ t('admin.users.role') }}</div>
           <div class="mt-1 font-medium text-themed">
             {{ result.user.role === 'admin' ? t('admin.users.admin') : t('admin.users.user') }}
           </div>
         </div>
-        <div class="rounded-lg bg-themed-secondary/50 p-4">
+        <div class="rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-4">
           <div class="text-xs text-themed-muted">{{ t('admin.users.status') }}</div>
           <div class="mt-1 font-medium text-themed">
             {{ result.user.status === 'active' ? t('admin.users.active') : t('admin.users.banned') }}
@@ -332,7 +321,7 @@ function resetForm(): void {
           {{ t('admin.users.createUserPage.initialPassword') }}
         </div>
         <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <code class="min-w-0 flex-1 break-all rounded bg-white px-3 py-2 font-mono text-sm text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+          <code class="code-block min-w-0 flex-1 break-all">
             {{ result.initialPassword }}
           </code>
           <button class="btn-secondary justify-center" @click="copyInitialPassword">
@@ -344,11 +333,11 @@ function resetForm(): void {
         </p>
       </div>
 
-      <div v-else class="mt-4 rounded-lg bg-themed-secondary/50 p-4 text-sm text-themed-muted">
+      <div v-else class="mt-4 rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-4 text-sm text-themed-muted">
         {{ t('admin.users.createUserPage.passwordEmailHint') }}
       </div>
 
-      <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <div class="form-actions mt-6 flex-col-reverse sm:flex-row">
         <button class="btn-secondary justify-center" @click="resetForm">
           {{ t('admin.users.createUserPage.continueCreate') }}
         </button>
@@ -356,6 +345,6 @@ function resetForm(): void {
           {{ t('admin.users.createUserPage.backToUsers') }}
         </button>
       </div>
-    </div>
+    </FormSection>
   </div>
 </template>

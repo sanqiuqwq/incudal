@@ -294,7 +294,7 @@ function closeAndGoBack() {
         </div>
 
         <!-- 表单卡片 -->
-        <div class="card p-6">
+        <div class="form-section">
           <!-- 节点部署说明 -->
           <div class="mb-6 p-4 rounded-lg border" :class="themeStore.isDark ? 'bg-blue-900/20 border-blue-800' : 'bg-blue-50 border-blue-200'">
             <div class="flex items-start gap-3">

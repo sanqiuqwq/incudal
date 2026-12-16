@@ -660,10 +660,10 @@ async function sendTestEmail() {
 
     <!-- Config Form -->
     <div v-else class="space-y-6">
-      <div v-if="isPopupAnnouncementTab" class="card p-6">
+      <div v-if="isPopupAnnouncementTab" class="form-section">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-2">
           <div>
-            <h3 class="text-themed font-medium">{{ t('admin.system.popupAnnouncement.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.popupAnnouncement.title') }}</h3>
             <p class="text-sm text-themed-muted mt-1">{{ t('admin.system.popupAnnouncement.description') }}</p>
           </div>
           <button
@@ -696,10 +696,10 @@ async function sendTestEmail() {
         </div>
       </div>
 
-      <div v-if="isPopupAnnouncementTab" class="card p-6">
+      <div v-if="isPopupAnnouncementTab" class="form-section">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-2">
           <div>
-            <h3 class="text-themed font-medium">{{ t('admin.system.popupAnnouncement.promoTitle') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.popupAnnouncement.promoTitle') }}</h3>
             <p class="text-sm text-themed-muted mt-1">{{ t('admin.system.popupAnnouncement.promoDescription') }}</p>
           </div>
           <button
@@ -783,9 +783,9 @@ async function sendTestEmail() {
 
       <template v-else>
         <!-- Registration settings -->
-        <div v-if="isAccessSection" class="card p-6">
+        <div v-if="isAccessSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.registration') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.registration') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -862,9 +862,9 @@ async function sendTestEmail() {
           </div>
         </div>
 
-        <div v-if="isAccessSection" class="card p-6">
+        <div v-if="isAccessSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.affRebate.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.affRebate.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -909,9 +909,9 @@ async function sendTestEmail() {
           </div>
         </div>
 
-        <div v-if="isAccessSection" class="card p-6">
+        <div v-if="isAccessSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">邀请码生成定价</h3>
+            <h3 class="form-section-title">邀请码生成定价</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -989,9 +989,9 @@ async function sendTestEmail() {
           </div>
         </div>
 
-        <div v-if="isHostingSection" class="card p-6">
+        <div v-if="isHostingSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.hostingFeature.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.hostingFeature.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1084,9 +1084,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Transfer Settings -->
-        <div v-if="isAccessSection" class="card p-6">
+        <div v-if="isAccessSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.transfer.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.transfer.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1176,9 +1176,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Footer Contact Settings -->
-        <div v-if="isBrandSection" class="card p-6">
+        <div v-if="isBrandSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.footerLinks.title') || '底部联系方式' }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.footerLinks.title') || '底部联系方式' }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1207,9 +1207,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Brand Settings -->
-        <div v-if="isBrandSection" class="card p-6">
+        <div v-if="isBrandSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.brand.title') || '品牌设置' }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.brand.title') || '品牌设置' }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1261,9 +1261,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Free Site Settings -->
-        <div v-if="isHostingSection" class="card p-6">
+        <div v-if="isHostingSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.freeSite.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.freeSite.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1391,9 +1391,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Ticket Settings -->
-        <div v-if="isTicketSection" class="card p-6">
+        <div v-if="isTicketSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.ticket.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.ticket.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1439,9 +1439,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Ticket Image Settings -->
-        <div v-if="isTicketSection" class="card p-6">
+        <div v-if="isTicketSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.ticketImages.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.ticketImages.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1504,9 +1504,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Default user quota -->
-        <div v-if="isAccessSection" class="card p-6">
+        <div v-if="isAccessSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.defaultQuota') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.defaultQuota') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1541,9 +1541,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Turnstile Settings -->
-        <div v-if="isSecuritySection" class="card p-6">
+        <div v-if="isSecuritySection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.turnstile.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.turnstile.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1633,9 +1633,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Avatar API Settings -->
-        <div v-if="isBrandSection" class="card p-6">
+        <div v-if="isBrandSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.avatar.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.avatar.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1677,9 +1677,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- SMTP Email Settings -->
-        <div v-if="isMailSection" class="card p-6">
+        <div v-if="isMailSection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.smtp.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.smtp.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1867,9 +1867,9 @@ async function sendTestEmail() {
         </div>
 
         <!-- Email Domain Whitelist Settings -->
-        <div v-if="isSecuritySection" class="card p-6">
+        <div v-if="isSecuritySection" class="form-section">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-themed font-medium">{{ t('admin.system.emailDomain.title') }}</h3>
+            <h3 class="form-section-title">{{ t('admin.system.emailDomain.title') }}</h3>
             <button
               type="button"
               class="btn-primary text-sm px-4 py-1.5"
@@ -1938,7 +1938,7 @@ async function sendTestEmail() {
       </template>
     </div>
     <!-- Notes -->
-    <div v-if="isAccessSection" class="card p-6">
+    <div v-if="isAccessSection" class="form-section">
       <h3 class="text-themed font-medium mb-4">{{ t('admin.system.notes') }}</h3>
       <div class="space-y-2 text-sm text-themed-secondary">
         <p>• {{ t('admin.system.note1') }}</p>

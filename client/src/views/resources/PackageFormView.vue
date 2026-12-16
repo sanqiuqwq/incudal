@@ -846,7 +846,7 @@ function goBack(): void {
       </div>
 
       <!-- Basic Info Section -->
-      <div class="card p-6">
+      <div class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.basicInfo') }}
         </h2>
@@ -1225,7 +1225,7 @@ function goBack(): void {
       </div>
 
       <!-- Resource Limits Section -->
-      <div v-if="showPackageLevelInstanceDefaults" class="card p-6">
+      <div v-if="showPackageLevelInstanceDefaults" class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.resourceLimits') }}
         </h2>
@@ -1264,7 +1264,7 @@ function goBack(): void {
       </div>
 
       <!-- Instance Quota Section -->
-      <div v-if="showPackageLevelInstanceDefaults" class="card p-6">
+      <div v-if="showPackageLevelInstanceDefaults" class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.instanceQuota') }}
         </h2>
@@ -1289,7 +1289,7 @@ function goBack(): void {
       </div>
 
       <!-- Storage I/O Section -->
-      <div class="card p-6">
+      <div class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.storageIO') }}
         </h2>
@@ -1362,7 +1362,7 @@ function goBack(): void {
       </div>
 
       <!-- Network Limits Section -->
-      <div v-if="showPackageLevelInstanceDefaults" class="card p-6">
+      <div v-if="showPackageLevelInstanceDefaults" class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.networkLimits') }}
         </h2>
@@ -1389,7 +1389,7 @@ function goBack(): void {
       </div>
 
       <!-- Process and CPU Scheduling Section -->
-      <div class="card p-6">
+      <div class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.processScheduling') }}
         </h2>
@@ -1410,7 +1410,7 @@ function goBack(): void {
       </div>
 
       <!-- Boot Settings Section -->
-      <div class="card p-6">
+      <div class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.bootSettings') }}
         </h2>
@@ -1449,7 +1449,7 @@ function goBack(): void {
       </div>
 
       <!-- Prerequisite Section -->
-      <div class="card p-6">
+      <div class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.prerequisite') }}
         </h2>
@@ -1474,7 +1474,7 @@ function goBack(): void {
       </div>
 
       <!-- Visibility Section -->
-      <div class="card p-6">
+      <div class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.visibility') }}
         </h2>
@@ -1506,7 +1506,7 @@ function goBack(): void {
       </div>
 
       <!-- Advanced Options Section -->
-      <div class="card p-6">
+      <div class="form-section">
         <h2 class="text-lg font-medium mb-4" :class="themeStore.isDark ? 'text-gray-200' : 'text-gray-900'">
           {{ t('packageForm.sections.advancedOptions') }}
         </h2>

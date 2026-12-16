@@ -582,9 +582,9 @@ async function testChannel(id: number) {
     </div>
 
     <div v-else class="space-y-6">
-      <div class="card p-6">
+      <div class="form-section">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-themed font-medium">站点 Telegram 入口</h3>
+          <h3 class="form-section-title">站点 Telegram 入口</h3>
           <button
             type="button"
             class="btn-primary text-sm px-4 py-1.5"
@@ -613,9 +613,9 @@ async function testChannel(id: number) {
         </div>
       </div>
 
-      <div class="card p-6">
+      <div class="form-section">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-themed font-medium">Telegram 专用机器人</h3>
+          <h3 class="form-section-title">Telegram 专用机器人</h3>
           <button
             type="button"
             class="btn-primary text-sm px-4 py-1.5"
@@ -1024,7 +1024,7 @@ async function testChannel(id: number) {
       <div class="card p-4">
         <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between mb-3">
           <div>
-            <h3 class="text-themed font-medium">绑定用户与入群资格</h3>
+            <h3 class="form-section-title">绑定用户与入群资格</h3>
             <p class="text-sm text-themed-muted mt-1">
               查看已绑定 Telegram 的站内用户、累计充值/消费和当前入群资格，可人工解除异常绑定。
             </p>
@@ -1166,9 +1166,9 @@ async function testChannel(id: number) {
         </div>
       </div>
 
-      <div class="card p-6">
+      <div class="form-section">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-themed font-medium">全局 Telegram 通知渠道</h3>
+          <h3 class="form-section-title">全局 Telegram 通知渠道</h3>
           <button type="button" class="btn-primary text-sm px-4 py-1.5" @click="openCreateChannelForm">+ 添加渠道</button>
         </div>
         <p class="text-sm text-themed-muted mb-4">创建全局 Telegram 通知渠道后，托管用户可在套餐设置中绑定，当有用户新购或销毁实例时自动发送通知。</p>

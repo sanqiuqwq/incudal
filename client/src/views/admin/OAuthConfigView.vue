@@ -178,7 +178,7 @@ const callbackUrl: string = window.location.origin
       <div 
         v-for="(config, provider) in configs" 
         :key="provider"
-        class="card p-6"
+        class="card spotlight-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500/40"
       >
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-3">
