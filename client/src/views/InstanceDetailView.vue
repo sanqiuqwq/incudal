@@ -2288,10 +2288,7 @@ function formatShortDate(dateStr: string | null | undefined): string {
         <div class="flex items-center gap-3 sm:gap-4 min-w-0">
           <RouterLink 
             :to="getReturnPath()" 
-            class="flex h-11 w-11 sm:h-12 sm:w-12 flex-shrink-0 items-center justify-center rounded-2xl border transition-all duration-200"
-            :class="themeStore.isDark 
-              ? 'border-gray-800 bg-gray-950 text-gray-500 hover:border-gray-700 hover:bg-gray-900 hover:text-gray-200' 
-              : 'border-gray-200 bg-white text-gray-400 shadow-sm hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700'"
+            class="flex h-11 w-11 sm:h-12 sm:w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] text-themed-muted backdrop-blur transition-all duration-200 hover:-translate-x-0.5 hover:border-brand-500/40 hover:text-themed"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" />
@@ -2607,18 +2604,17 @@ function formatShortDate(dateStr: string | null | undefined): string {
       </div>
 
       <!-- Tab Navigation -->
-      <div 
-        class="flex gap-1 p-1 rounded-lg w-full sm:w-fit overflow-x-auto"
-        :class="themeStore.isDark ? 'bg-gray-900' : 'bg-gray-100'"
+      <div
+        class="flex w-full gap-1 overflow-x-auto rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl sm:w-fit"
       >
-        <button 
+        <button
           v-for="tab in visibleTabs"
           :key="tab.key"
           :class="[
-            'flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap',
-            activeTab === tab.key 
-              ? (themeStore.isDark ? 'bg-gray-800 text-white' : 'bg-white text-gray-900 shadow-sm')
-              : (themeStore.isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-900')
+            'flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap',
+            activeTab === tab.key
+              ? 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]'
+              : 'text-themed-muted hover:bg-[color:var(--glass-strong)] hover:text-themed'
           ]"
           @click="activeTab = tab.key as TabType"
         >

@@ -331,12 +331,12 @@ function barToneClass(tone: Tone): string {
     </div>
 
     <div v-else-if="stats" class="space-y-6">
-      <div class="inline-flex rounded-lg border border-themed p-1 bg-themed-tertiary">
+      <div class="inline-flex rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl">
         <button
           v-for="tab in tabItems"
           :key="tab.value"
           class="px-4 py-2 text-sm font-medium rounded-md transition-colors"
-          :class="activeTab === tab.value ? 'bg-themed text-themed shadow-sm' : 'text-themed-muted hover:text-themed hover:bg-themed-hover'"
+          :class="activeTab === tab.value ? 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]' : 'text-themed-muted hover:text-themed hover:bg-themed-hover'"
           @click="activeTab = tab.value"
         >
           {{ t(tab.labelKey) }}
@@ -345,7 +345,7 @@ function barToneClass(tone: Tone): string {
 
       <section v-if="activeTab === 'users'" class="space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div v-for="card in userCards" :key="card.label" class="card p-4">
+          <div v-for="card in userCards" :key="card.label" class="card spotlight-card p-4">
             <div class="flex items-start justify-between gap-3">
               <div>
                 <p class="text-sm text-themed-muted">{{ card.label }}</p>
@@ -369,12 +369,12 @@ function barToneClass(tone: Tone): string {
                 {{ userPeriod === 'daily' ? t('admin.statistics.ranges.last30Days') : t('admin.statistics.ranges.last12Months') }}
               </p>
             </div>
-            <div class="inline-flex rounded-lg border border-themed p-1 bg-themed-tertiary">
+            <div class="inline-flex rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl">
               <button
                 v-for="period in periodItems"
                 :key="period.value"
                 class="px-3 py-1.5 text-sm rounded-md transition-colors"
-                :class="userPeriod === period.value ? 'bg-themed text-themed shadow-sm' : 'text-themed-muted hover:text-themed'"
+                :class="userPeriod === period.value ? 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]' : 'text-themed-muted hover:text-themed'"
                 @click="userPeriod = period.value"
               >
                 {{ t(period.labelKey) }}
@@ -399,7 +399,7 @@ function barToneClass(tone: Tone): string {
 
       <section v-else-if="activeTab === 'instances'" class="space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div v-for="card in instanceCards" :key="card.label" class="card p-4">
+          <div v-for="card in instanceCards" :key="card.label" class="card spotlight-card p-4">
             <div class="flex items-start justify-between gap-3">
               <div>
                 <p class="text-sm text-themed-muted">{{ card.label }}</p>
@@ -424,7 +424,7 @@ function barToneClass(tone: Tone): string {
                   {{ instancePeriod === 'daily' ? t('admin.statistics.ranges.last30Days') : t('admin.statistics.ranges.last12Months') }}
                 </p>
               </div>
-              <div class="inline-flex rounded-lg border border-themed p-1 bg-themed-tertiary">
+              <div class="inline-flex rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl">
                 <button
                   v-for="period in periodItems"
                   :key="period.value"
@@ -491,7 +491,7 @@ function barToneClass(tone: Tone): string {
 
       <section v-else class="space-y-5">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div v-for="card in billingCards" :key="card.label" class="card p-4">
+          <div v-for="card in billingCards" :key="card.label" class="card spotlight-card p-4">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <p class="text-sm text-themed-muted">{{ card.label }}</p>
@@ -522,19 +522,19 @@ function barToneClass(tone: Tone): string {
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
-              <div class="flex flex-wrap rounded-lg border border-themed p-1 bg-themed-tertiary">
+              <div class="flex flex-wrap rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl">
                 <button
                   v-for="metric in billingMetricItems"
                   :key="metric.value"
                   class="px-3 py-1.5 text-sm rounded-md transition-colors"
-                  :class="billingMetric === metric.value ? 'bg-themed text-themed shadow-sm' : 'text-themed-muted hover:text-themed'"
+                  :class="billingMetric === metric.value ? 'bg-aurora-gradient text-white shadow-[0_8px_20px_-12px_rgba(124,92,255,0.9)]' : 'text-themed-muted hover:text-themed'"
                   @click="billingMetric = metric.value"
                 >
                   {{ t(metric.labelKey) }}
                 </button>
               </div>
 
-              <div class="inline-flex rounded-lg border border-themed p-1 bg-themed-tertiary">
+              <div class="inline-flex rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass)] p-1 backdrop-blur-xl">
                 <button
                   v-for="period in periodItems"
                   :key="period.value"

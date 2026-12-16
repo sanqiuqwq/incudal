@@ -172,7 +172,9 @@ onUnmounted(() => {
       <template v-if="Component">
         <!-- 使用 exclude 排除不需要缓存的页面，避免 include 匹配问题 -->
         <KeepAlive :exclude="['InstanceCreateView', 'InstanceDetailView', 'PackageFormView', 'MyHostDetailView']" :max="10">
-          <component :is="Component" :key="currentRoute.name" />
+          <Transition name="page" mode="out-in">
+            <component :is="Component" :key="currentRoute.name" />
+          </Transition>
         </KeepAlive>
       </template>
     </RouterView>
