@@ -4,7 +4,6 @@ import { useRoute, RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
 import { useConfigStore } from '@/stores/config'
-import { useThemeStore } from '@/stores/theme'
 import { useBrand } from '@/composables/useBrand'
 
 const { t } = useI18n()
@@ -31,7 +30,6 @@ interface MenuItem {
 const route = useRoute()
 const authStore = useAuthStore()
 const configStore = useConfigStore()
-const themeStore = useThemeStore()
 const brand = useBrand()
 void configStore.loadPublicConfig()
 
@@ -156,61 +154,56 @@ function handleLinkClick() {
   </Teleport>
 
   <!-- Sidebar -->
-  <aside 
+  <aside
     :class="[
-      'flex flex-col min-h-full transition-all duration-200 border-r z-50',
+      'sidebar flex flex-col min-h-full transition-all duration-300 z-50',
       // 移动端：mobileOpen 为 true 时显示，否则隐藏
       // 桌面端：始终显示 (md:flex)
       mobileOpen ? 'flex' : 'hidden md:flex',
       // 宽度
-      collapsed ? 'md:w-16' : 'md:w-56',
-      'w-56', // 移动端全宽
+      collapsed ? 'md:w-[4.5rem]' : 'md:w-60',
+      'w-60', // 移动端全宽
       // 位置
       'md:relative fixed inset-y-0 left-0',
       // 滑动动画的 transform
-      mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
-      // 主题颜色
-      themeStore.isDark ? 'border-gray-800 bg-gray-950' : 'border-gray-200 bg-white'
+      mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
     ]"
   >
     <!-- Logo -->
-    <div 
-      class="h-14 flex items-center border-b"
-      :class="[
-        themeStore.isDark ? 'border-gray-800' : 'border-gray-200',
-        collapsed && !mobileOpen ? 'justify-center px-2' : 'px-4'
-      ]"
+    <div
+      class="relative h-14 flex flex-shrink-0 items-center"
+      :class="collapsed && !mobileOpen ? 'justify-center px-2' : 'px-4'"
     >
-      <RouterLink to="/" class="flex items-center gap-2.5" @click="handleLinkClick">
-        <img
-          :src="brand.brandLogoUrl"
-          :alt="brand.brandName"
-          class="w-7 h-7 rounded flex-shrink-0"
-        />
-        <span 
-          v-if="!collapsed || mobileOpen" 
-          class="font-semibold text-sm"
-          :class="themeStore.isDark ? 'text-gray-100' : 'text-gray-900'"
+      <RouterLink to="/" class="group flex items-center gap-2.5" @click="handleLinkClick">
+        <span class="relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-[10px] ring-1 ring-white/15 transition-transform duration-200 group-hover:scale-105">
+          <span class="absolute inset-0 bg-aurora-gradient opacity-90"></span>
+          <img
+            :src="brand.brandLogoUrl"
+            :alt="brand.brandName"
+            class="relative h-8 w-8 flex-shrink-0 object-cover"
+          />
+        </span>
+        <span
+          v-if="!collapsed || mobileOpen"
+          class="font-semibold text-sm tracking-tight text-themed"
         >{{ brand.brandName }}</span>
       </RouterLink>
     </div>
 
     <!-- 导航菜单 -->
-    <nav class="flex-1 py-3 px-2 space-y-0.5 overflow-y-auto">
+    <nav class="flex-1 py-3 px-2 space-y-0.5 overflow-y-auto overflow-x-hidden">
       <template v-for="item in menuItems" :key="item.name || item.label">
         <!-- 分隔线 -->
-        <div v-if="item.divider" class="pt-3 pb-2">
-          <div 
-            v-if="!collapsed || mobileOpen" 
-            class="px-2 text-2xs font-medium uppercase tracking-wider"
-            :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-500'"
+        <div v-if="item.divider" class="pt-3 pb-1.5">
+          <div
+            v-if="!collapsed || mobileOpen"
+            class="px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-themed-muted"
           >
             {{ t(item.label || '') }}
           </div>
-          <div 
-            v-else 
-            class="mx-2"
-            :class="themeStore.isDark ? 'border-t border-gray-800' : 'border-t border-gray-200'"
+          <div
+            v-else
+            class="mx-2 border-t border-[color:var(--border-color)]"
           ></div>
         </div>
 
@@ -219,14 +212,16 @@ function handleLinkClick() {
           v-else
           :to="item.path || '/'"
           :class="[
-            'flex items-center py-1.5 rounded text-sm transition-colors',
-            collapsed && !mobileOpen ? 'justify-center px-0' : 'gap-2.5 px-2',
-            isActive(item) 
-              ? (themeStore.isDark ? 'bg-gray-800 text-gray-100' : 'bg-gray-100 text-gray-900')
-              : (themeStore.isDark ? 'text-gray-500 hover:text-gray-300 hover:bg-gray-900' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100')
+            'sidebar-link group relative flex items-center rounded-lg text-sm',
+            collapsed && !mobileOpen ? 'justify-center px-0 py-2' : 'gap-2.5 px-2.5 py-[7px]',
+            isActive(item) ? 'active font-medium' : ''
           ]"
           @click="handleLinkClick"
         >
+          <span
+            v-if="isActive(item)"
+            class="pointer-events-none absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-aurora-gradient"
+          ></span>
           <!-- Icons -->
           <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
             <path
@@ -344,19 +339,17 @@ function handleLinkClick() {
     </nav>
 
     <!-- 底部 -->
-    <div 
-      v-if="!collapsed || mobileOpen" 
-      class="px-4 py-3 border-t flex items-center justify-between"
-      :class="themeStore.isDark ? 'border-gray-800' : 'border-gray-200'"
+    <div
+      v-if="!collapsed || mobileOpen"
+      class="mt-2 flex flex-shrink-0 items-center justify-between border-t border-[color:var(--border-color)] px-4 py-3"
     >
-      <div class="text-2xs" :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-500'">{{ brand.brandName }}</div>
-      <div class="flex items-center gap-2">
+      <div class="text-2xs text-themed-muted">{{ brand.brandName }}</div>
+      <div class="flex items-center gap-1.5">
         <!-- 邮箱链接 -->
-        <a 
+        <a
           v-if="footerEmailHref"
           :href="footerEmailHref"
-          class="p-1 rounded transition-colors"
-          :class="themeStore.isDark ? 'text-gray-600 hover:text-gray-400 hover:bg-gray-800' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100'"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-md text-themed-muted transition-colors hover:bg-[color:var(--glass)] hover:text-themed"
           title="Email"
           @click="handleLinkClick"
         >
@@ -365,13 +358,12 @@ function handleLinkClick() {
           </svg>
         </a>
         <!-- Telegram 链接 -->
-        <a 
+        <a
           v-if="footerTelegramLink"
           :href="footerTelegramLink"
-          target="_blank" 
+          target="_blank"
           rel="noopener noreferrer"
-          class="p-1 rounded transition-colors"
-          :class="themeStore.isDark ? 'text-gray-600 hover:text-gray-400 hover:bg-gray-800' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100'"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-md text-themed-muted transition-colors hover:bg-[color:var(--glass)] hover:text-themed"
           title="Telegram"
           @click="handleLinkClick"
         >

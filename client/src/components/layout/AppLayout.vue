@@ -104,23 +104,31 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="h-screen flex overflow-hidden" :class="themeStore.isDark ? 'bg-[#0a0a0a]' : 'bg-gray-50'">
+  <div class="relative isolate h-screen flex overflow-hidden bg-[color:var(--bg-primary)]">
+    <!-- 顶部极光氛围 -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 overflow-hidden">
+      <div class="absolute -top-32 left-[12%] h-64 w-[38rem] rounded-full bg-brand-500/20 blur-[120px]"></div>
+      <div class="absolute -top-24 right-[8%] h-56 w-[30rem] rounded-full bg-aurora-cyan/15 blur-[120px]"></div>
+    </div>
+
     <!-- 侧边导航 -->
-    <SideNav 
-      :collapsed="sidebarCollapsed" 
+    <SideNav
+      :collapsed="sidebarCollapsed"
       :mobile-open="mobileMenuOpen"
       @close-mobile="closeMobileMenu"
     />
 
     <!-- 主内容区 -->
     <div class="flex-1 flex flex-col min-w-0 h-full">
-      <!-- 顶部栏 -->
-      <header class="h-14 flex items-center justify-between px-4 md:px-6 border-b" :class="themeStore.isDark ? 'border-gray-800' : 'border-gray-200 bg-white'">
-        <div class="flex items-center gap-2 md:gap-4">
-          <!-- Mobile: Hamburger menu -->
-          <button 
-            class="md:hidden p-1.5 rounded transition-colors touch-target"
-            :class="themeStore.isDark ? 'hover:bg-gray-800 text-gray-500 hover:text-gray-300' : 'hover:bg-gray-100 text-gray-500 hover:text-gray-700'"
+      <!-- 顶部栏：毛玻璃 -->
+      <header class="relative z-30 h-14 flex flex-shrink-0 items-center justify-between gap-2 px-3 md:px-6 border-b border-[color:var(--border-color)] bg-[color:var(--glass)] backdrop-blur-2xl">
+        <!-- 底部渐变发丝线 -->
+        <span class="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-brand-500/50 to-transparent"></span>
+
+        <div class="flex items-center gap-1.5 md:gap-3">
+          <!-- 移动端：汉堡菜单 -->
+          <button
+            class="icon-btn md:hidden"
             :aria-label="t('nav.openMenu')"
             @click="toggleMobileMenu"
           >
@@ -129,10 +137,9 @@ onUnmounted(() => {
             </svg>
           </button>
 
-          <!-- Desktop: Toggle sidebar -->
-          <button 
-            class="hidden md:block p-1.5 rounded transition-colors"
-            :class="themeStore.isDark ? 'hover:bg-gray-800 text-gray-500 hover:text-gray-300' : 'hover:bg-gray-100 text-gray-500 hover:text-gray-700'"
+          <!-- 桌面端：折叠侧栏 -->
+          <button
+            class="icon-btn hidden md:inline-flex"
             :aria-label="t('nav.collapseSidebar')"
             @click="sidebarCollapsed = !sidebarCollapsed"
           >
@@ -141,26 +148,20 @@ onUnmounted(() => {
             </svg>
           </button>
 
-          <!-- Mobile: Logo -->
+          <!-- 移动端 Logo -->
           <div class="md:hidden flex items-center gap-2">
-            <img 
-              :src="brand.brandLogoUrl"
-              :alt="brand.brandName"
-              class="w-6 h-6 rounded flex-shrink-0"
-            />
-            <span 
-              class="font-semibold text-sm"
-              :class="themeStore.isDark ? 'text-gray-100' : 'text-gray-900'"
-            >{{ brand.brandName }}</span>
+            <span class="relative inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg bg-aurora-gradient">
+              <img :src="brand.brandLogoUrl" :alt="brand.brandName" class="h-7 w-7 object-cover" />
+            </span>
+            <span class="font-semibold text-sm text-themed">{{ brand.brandName }}</span>
           </div>
         </div>
 
-        <!-- 右侧菜单 -->
-        <div class="flex items-center gap-2 md:gap-3">
+        <!-- 右侧操作区 -->
+        <div class="flex items-center gap-1 md:gap-2">
           <!-- 终端管理入口 -->
           <button
-            class="p-1.5 rounded transition-colors touch-target"
-            :class="themeStore.isDark ? 'hover:bg-gray-800 text-gray-500 hover:text-gray-300' : 'hover:bg-gray-100 text-gray-500 hover:text-gray-700'"
+            class="icon-btn"
             :title="t('nav.terminal')"
             :aria-label="t('nav.terminal')"
             @click="router.push('/terminal')"
@@ -173,50 +174,24 @@ onUnmounted(() => {
           <!-- 站内信铃铛 -->
           <NotificationBell />
 
-          <!-- 主题切换按钮 -->
+          <!-- 主题切换 -->
           <button
-            class="theme-toggle relative group p-1.5 rounded transition-colors touch-target"
-            :class="themeStore.isDark ? 'hover:bg-gray-800 text-gray-500 hover:text-gray-300' : 'hover:bg-gray-100 text-gray-500 hover:text-gray-700'"
+            class="icon-btn relative group"
             :title="getThemeTooltip()"
             :aria-label="t('nav.toggleTheme')"
             @click="themeStore.toggleTheme"
           >
-            <!-- 深色图标 (月亮) -->
-            <svg 
-              v-if="themeStore.mode === 'dark'" 
-              class="w-5 h-5" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
+            <svg v-if="themeStore.mode === 'dark'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
-            <!-- 浅色图标 (太阳) -->
-            <svg 
-              v-else-if="themeStore.mode === 'light'" 
-              class="w-5 h-5" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
+            <svg v-else-if="themeStore.mode === 'light'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <!-- 系统图标 (显示器) -->
-            <svg 
-              v-else 
-              class="w-5 h-5" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
+            <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            
-            <!-- 悬停提示 (Desktop only) -->
-            <span 
-              class="hidden md:block absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-              :class="themeStore.isDark ? 'bg-gray-800 text-gray-300' : 'bg-gray-100 text-gray-700 border border-gray-200'"
-            >
+
+            <span class="dropdown-menu absolute top-full right-0 mt-2 hidden md:block whitespace-nowrap px-2 py-1 text-xs opacity-0 pointer-events-none transition-opacity group-hover:opacity-100">
               {{ getThemeTooltip() }}
             </span>
           </button>
@@ -224,8 +199,7 @@ onUnmounted(() => {
           <!-- 语言切换 -->
           <div ref="langMenuRef" class="relative">
             <button
-              class="relative group px-2 py-1.5 rounded transition-colors touch-target text-xs font-medium"
-              :class="themeStore.isDark ? 'hover:bg-gray-800 text-gray-500 hover:text-gray-300' : 'hover:bg-gray-100 text-gray-500 hover:text-gray-700'"
+              class="icon-btn text-xs font-semibold tracking-wide"
               :title="$t('language.' + (locale === 'zh-CN' ? 'zh' : 'en'))"
               :aria-label="t('nav.toggleLanguage')"
               @click.stop="toggleLangMenu"
@@ -233,33 +207,27 @@ onUnmounted(() => {
               {{ getCurrentLocaleShort() }}
             </button>
 
-            <!-- 语言下拉菜单 -->
             <Transition
-              enter-active-class="transition ease-out duration-100"
-              enter-from-class="transform opacity-0 scale-95"
-              enter-to-class="transform opacity-100 scale-100"
-              leave-active-class="transition ease-in duration-75"
-              leave-from-class="transform opacity-100 scale-100"
-              leave-to-class="transform opacity-0 scale-95"
+              enter-active-class="transition ease-out duration-150"
+              enter-from-class="transform opacity-0 scale-95 origin-top-right"
+              enter-to-class="transform opacity-100 scale-100 origin-top-right"
+              leave-active-class="transition ease-in duration-100"
+              leave-from-class="transform opacity-100 scale-100 origin-top-right"
+              leave-to-class="transform opacity-0 scale-95 origin-top-right"
             >
-              <div 
+              <div
                 v-if="langMenuOpen"
-                class="absolute right-0 mt-2 w-36 rounded-lg shadow-lg py-1 z-50 border"
-                :class="themeStore.isDark ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'"
+                class="dropdown-menu absolute right-0 mt-2 w-40 p-1 z-50"
               >
                 <button
-                  v-for="lang in supportedLocales"
-                  :key="lang.code"
-                  class="w-full flex items-center justify-between px-3 py-2 text-sm transition-colors"
-                  :class="[
-                    locale === lang.code 
-                      ? (themeStore.isDark ? 'bg-gray-800 text-gray-100' : 'bg-gray-100 text-gray-900')
-                      : (themeStore.isDark ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-100')
-                  ]"
-                  @click="changeLocale(lang.code)"
+                  v-for="langItem in supportedLocales"
+                  :key="langItem.code"
+                  class="dropdown-item w-full flex items-center justify-between rounded-md"
+                  :class="{ active: locale === langItem.code }"
+                  @click="changeLocale(langItem.code)"
                 >
-                  {{ lang.name }}
-                  <svg v-if="locale === lang.code" class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  {{ langItem.name }}
+                  <svg v-if="locale === langItem.code" class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
                 </button>
@@ -269,61 +237,56 @@ onUnmounted(() => {
 
           <!-- 用户菜单 -->
           <div ref="userMenuRef" class="relative">
-            <button 
-              class="flex items-center gap-2 px-2 py-1 rounded transition-colors cursor-pointer"
-              :class="themeStore.isDark ? 'hover:bg-gray-800' : 'hover:bg-gray-100'"
+            <button
+              class="group flex items-center gap-2 rounded-full border border-[color:var(--glass-border)] bg-[color:var(--glass)] py-1 pl-1 pr-2 transition-all duration-150 hover:border-brand-500/40 hover:bg-[color:var(--glass-strong)]"
               @click.stop="toggleUserMenu"
             >
-              <UserAvatar 
-                :username="authStore.user?.username || ''" 
-                :email="authStore.user?.email"
-                :avatar-style="authStore.user?.avatarStyle || 'bigSmile'"
-                :size="28"
-              />
-              <span class="hidden sm:block text-sm" :class="themeStore.isDark ? 'text-gray-300' : 'text-gray-700'">{{ authStore.user?.username }}</span>
-              <svg class="hidden sm:block w-4 h-4 transition-transform" :class="[themeStore.isDark ? 'text-gray-500' : 'text-gray-400', userMenuOpen ? 'rotate-180' : '']" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <span class="relative inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-full ring-1 ring-white/10">
+                <UserAvatar
+                  :username="authStore.user?.username || ''"
+                  :email="authStore.user?.email"
+                  :avatar-style="authStore.user?.avatarStyle || 'bigSmile'"
+                  :size="28"
+                />
+              </span>
+              <span class="hidden sm:block max-w-[9rem] truncate text-sm font-medium text-themed">{{ authStore.user?.username }}</span>
+              <svg class="hidden sm:block w-4 h-4 text-themed-muted transition-transform duration-200" :class="userMenuOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            
-            <!-- 下拉菜单 -->
+
             <Transition
-              enter-active-class="transition ease-out duration-100"
-              enter-from-class="transform opacity-0 scale-95"
-              enter-to-class="transform opacity-100 scale-100"
-              leave-active-class="transition ease-in duration-75"
-              leave-from-class="transform opacity-100 scale-100"
-              leave-to-class="transform opacity-0 scale-95"
+              enter-active-class="transition ease-out duration-150"
+              enter-from-class="transform opacity-0 scale-95 origin-top-right"
+              enter-to-class="transform opacity-100 scale-100 origin-top-right"
+              leave-active-class="transition ease-in duration-100"
+              leave-from-class="transform opacity-100 scale-100 origin-top-right"
+              leave-to-class="transform opacity-0 scale-95 origin-top-right"
             >
-              <div 
+              <div
                 v-if="userMenuOpen"
-                class="absolute right-0 mt-2 w-48 rounded-lg shadow-lg py-1 z-50 border"
-                :class="themeStore.isDark ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'"
+                class="dropdown-menu absolute right-0 mt-2 w-52 p-1 z-50"
               >
-                <button
-                  class="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors"
-                  :class="themeStore.isDark ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-100'"
-                  @click="navigateTo('/profile')"
-                >
+                <div class="px-3 py-2">
+                  <div class="truncate text-sm font-medium text-themed">{{ authStore.user?.username }}</div>
+                  <div v-if="authStore.user?.email" class="truncate text-xs text-themed-muted">{{ authStore.user?.email }}</div>
+                </div>
+                <div class="my-1 h-px bg-[color:var(--border-color)]"></div>
+                <button class="dropdown-item w-full flex items-center gap-3 rounded-md" @click="navigateTo('/profile')">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
                   {{ $t('userMenu.profile') }}
                 </button>
-                <button
-                  class="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors"
-                  :class="themeStore.isDark ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-100'"
-                  @click="navigateTo('/instances')"
-                >
+                <button class="dropdown-item w-full flex items-center gap-3 rounded-md" @click="navigateTo('/instances')">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
                   </svg>
                   {{ $t('userMenu.myInstances') }}
                 </button>
-                <div class="my-1 border-t" :class="themeStore.isDark ? 'border-gray-700' : 'border-gray-200'"></div>
+                <div class="my-1 h-px bg-[color:var(--border-color)]"></div>
                 <button
-                  class="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors"
-                  :class="themeStore.isDark ? 'text-red-400 hover:bg-gray-800' : 'text-red-600 hover:bg-gray-100'"
+                  class="dropdown-item w-full flex items-center gap-3 rounded-md text-red-400 hover:text-red-300"
                   @click="handleLogout"
                 >
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -338,7 +301,10 @@ onUnmounted(() => {
       </header>
 
       <!-- 页面内容 -->
-      <main class="flex-1 p-4 md:p-6 xl:px-14 2xl:px-24" :class="isSplitPane ? 'overflow-auto lg:overflow-hidden' : 'overflow-auto'">
+      <main
+        class="flex-1 p-4 md:p-6 xl:px-14 2xl:px-24"
+        :class="isSplitPane ? 'overflow-auto lg:overflow-hidden' : 'overflow-auto'"
+      >
         <div class="w-full mx-auto" :class="isSplitPane ? 'lg:h-full' : ''">
           <slot />
         </div>
@@ -346,3 +312,24 @@ onUnmounted(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  padding: 0 0.5rem;
+  border-radius: 0.6rem;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  color: var(--text-primary);
+  background: var(--glass);
+  border-color: var(--glass-border);
+}
+</style>

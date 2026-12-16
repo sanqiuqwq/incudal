@@ -5,6 +5,8 @@ import { useI18n } from 'vue-i18n'
 import { useThemeStore } from '@/stores/theme'
 import { useToast } from '@/stores/toast'
 import TurnstileWidget from '@/components/TurnstileWidget.vue'
+import AuroraBackground from '@/components/ui/AuroraBackground.vue'
+import BorderBeam from '@/components/ui/BorderBeam.vue'
 import api from '@/api'
 import { useBrand } from '@/composables/useBrand'
 
@@ -136,169 +138,124 @@ function backToEmail() {
 </script>
 
 <template>
-  <div 
-    class="min-h-screen flex items-center justify-center p-4"
-    :class="themeStore.isDark ? 'bg-[#0a0a0a]' : 'bg-gray-50'"
-  >
-    <div class="w-full max-w-sm">
-      <!-- Logo -->
-      <div class="text-center mb-8">
-        <img
-          :src="brand.brandLogoUrl"
-          :alt="brand.brandName"
-          class="w-16 h-16 mx-auto mb-2 rounded-xl"
-        />
-        <h2 
-          class="text-lg font-semibold mb-1"
-          :class="themeStore.isDark ? 'text-gray-100' : 'text-gray-900'"
-        >
-          {{ $t('auth.forgotPassword.title') }}
-        </h2>
-        <p 
-          class="text-sm"
-          :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-600'"
-        >
-          {{ $t('auth.forgotPassword.subtitle') }}
-        </p>
+  <div class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
+    <AuroraBackground intensity="subtle" />
+
+    <div class="relative z-10 w-full max-w-[26rem]">
+      <!-- 品牌区 -->
+      <div class="mb-8 text-center">
+        <div class="relative mx-auto mb-4 inline-flex">
+          <span class="absolute inset-0 rounded-2xl bg-aurora-gradient opacity-50 blur-xl"></span>
+          <img
+            :src="brand.brandLogoUrl"
+            :alt="brand.brandName"
+            class="relative h-14 w-14 rounded-2xl object-cover ring-1 ring-white/20"
+          />
+        </div>
+        <h2 class="text-lg font-semibold tracking-tight text-themed">{{ $t('auth.forgotPassword.title') }}</h2>
+        <p class="mt-1.5 text-sm text-themed-muted">{{ $t('auth.forgotPassword.subtitle') }}</p>
       </div>
 
-      <!-- 表单 -->
-      <div class="card p-6">
-        <!-- 步骤1：输入邮箱 -->
-        <form v-if="step === 'email'" class="space-y-4" @submit.prevent="sendVerificationCode">
-          <div>
-            <label 
-              class="block text-sm mb-1.5"
-              :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-600'"
-            >{{ $t('auth.email') }}</label>
-            <input
-              v-model="email"
-              type="email"
-              class="input"
-              :placeholder="$t('auth.emailPlaceholder')"
-              autocomplete="email"
-              required
+      <!-- 表单：玻璃卡片 -->
+      <div class="relative overflow-hidden rounded-2xl">
+        <BorderBeam :duration="9" :size="1" />
+        <div class="card relative p-6">
+          <!-- 步骤1：输入邮箱 -->
+          <form v-if="step === 'email'" class="space-y-4" @submit.prevent="sendVerificationCode">
+            <div>
+              <label class="mb-1.5 block text-sm text-themed-secondary">{{ $t('auth.email') }}</label>
+              <input
+                v-model="email"
+                type="email"
+                class="input"
+                :placeholder="$t('auth.emailPlaceholder')"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <TurnstileWidget
+              v-if="turnstileEnabled && turnstileSiteKey"
+              ref="turnstileRef"
+              v-model="turnstileToken"
+              :site-key="turnstileSiteKey"
+              :theme="themeStore.isDark ? 'dark' : 'light'"
+              @expire="onTurnstileExpire"
             />
-          </div>
 
-          <!-- Turnstile 验证 -->
-          <TurnstileWidget
-            v-if="turnstileEnabled && turnstileSiteKey"
-            ref="turnstileRef"
-            v-model="turnstileToken"
-            :site-key="turnstileSiteKey"
-            :theme="themeStore.isDark ? 'dark' : 'light'"
-            @expire="onTurnstileExpire"
-          />
+            <div
+              v-if="error"
+              class="rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-sm text-red-400"
+            >{{ error }}</div>
 
-          <!-- 错误提示 -->
-          <div v-if="error" class="text-sm text-red-500">
-            {{ error }}
-          </div>
+            <div
+              v-if="success"
+              class="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-400"
+            >{{ success }}</div>
 
-          <!-- 成功提示 -->
-          <div v-if="success" class="text-sm text-green-500">
-            {{ success }}
-          </div>
+            <button type="submit" :disabled="sendingCode" class="btn-primary w-full">
+              {{ sendingCode ? $t('common.sending') : $t('auth.forgotPassword.sendCode') }}
+            </button>
 
-          <button
-            type="submit"
-            :disabled="sendingCode"
-            class="btn-primary w-full"
-          >
-            {{ sendingCode ? $t('common.sending') : $t('auth.forgotPassword.sendCode') }}
-          </button>
+            <button type="button" class="btn-ghost w-full" @click="router.push('/login')">
+              {{ $t('common.back') }}
+            </button>
+          </form>
 
-          <button
-            type="button"
-            class="btn-ghost w-full"
-            @click="router.push('/login')"
-          >
-            {{ $t('common.back') }}
-          </button>
-        </form>
+          <!-- 步骤2：验证码验证 -->
+          <form v-else class="space-y-4" @submit.prevent="resetPassword">
+            <div>
+              <label class="mb-1.5 block text-sm text-themed-secondary">{{ $t('auth.email') }}</label>
+              <input :value="email" type="email" class="input opacity-70" disabled />
+            </div>
 
-        <!-- 步骤2：验证码验证 -->
-        <form v-else class="space-y-4" @submit.prevent="resetPassword">
-          <div>
-            <label 
-              class="block text-sm mb-1.5"
-              :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-600'"
-            >{{ $t('auth.email') }}</label>
-            <input
-              :value="email"
-              type="email"
-              class="input"
-              disabled
+            <div>
+              <label class="mb-1.5 block text-sm text-themed-secondary">{{ $t('auth.verificationCode') }}</label>
+              <input
+                v-model="code"
+                type="text"
+                maxlength="6"
+                class="input tracking-[0.3em]"
+                :placeholder="$t('auth.verificationCodePlaceholder')"
+                autocomplete="one-time-code"
+                required
+              />
+              <p class="mt-1 text-xs text-themed-muted">{{ $t('auth.forgotPassword.codeHint') }}</p>
+            </div>
+
+            <TurnstileWidget
+              v-if="turnstileEnabled && turnstileSiteKey"
+              ref="turnstileRef"
+              v-model="turnstileToken"
+              :site-key="turnstileSiteKey"
+              :theme="themeStore.isDark ? 'dark' : 'light'"
+              @expire="onTurnstileExpire"
             />
-          </div>
 
-          <div>
-            <label 
-              class="block text-sm mb-1.5"
-              :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-600'"
-            >{{ $t('auth.verificationCode') }}</label>
-            <input
-              v-model="code"
-              type="text"
-              maxlength="6"
-              class="input"
-              :placeholder="$t('auth.verificationCodePlaceholder')"
-              autocomplete="one-time-code"
-              required
-            />
-            <p class="text-xs mt-1" :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-500'">
-              {{ $t('auth.forgotPassword.codeHint') }}
-            </p>
-          </div>
+            <div
+              v-if="error"
+              class="rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-sm text-red-400"
+            >{{ error }}</div>
 
-          <!-- Turnstile 验证 -->
-          <TurnstileWidget
-            v-if="turnstileEnabled && turnstileSiteKey"
-            ref="turnstileRef"
-            v-model="turnstileToken"
-            :site-key="turnstileSiteKey"
-            :theme="themeStore.isDark ? 'dark' : 'light'"
-            @expire="onTurnstileExpire"
-          />
+            <div
+              v-if="success"
+              class="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-400"
+            >{{ success }}</div>
 
-          <!-- 错误提示 -->
-          <div v-if="error" class="text-sm text-red-500">
-            {{ error }}
-          </div>
+            <button type="submit" :disabled="loading" class="btn-primary w-full">
+              {{ loading ? $t('common.processing') : $t('auth.forgotPassword.resetPassword') }}
+            </button>
 
-          <!-- 成功提示 -->
-          <div v-if="success" class="text-sm text-green-500">
-            {{ success }}
-          </div>
-
-          <button
-            type="submit"
-            :disabled="loading"
-            class="btn-primary w-full"
-          >
-            {{ loading ? $t('common.processing') : $t('auth.forgotPassword.resetPassword') }}
-          </button>
-
-          <button
-            type="button"
-            class="btn-ghost w-full"
-            @click="backToEmail"
-          >
-            {{ $t('common.back') }}
-          </button>
-        </form>
+            <button type="button" class="btn-ghost w-full" @click="backToEmail">
+              {{ $t('common.back') }}
+            </button>
+          </form>
+        </div>
       </div>
 
-      <p class="mt-6 text-center text-sm" :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-500'">
+      <p class="mt-6 text-center text-sm text-themed-muted">
         {{ $t('auth.rememberPassword') }}
-        <RouterLink 
-          to="/login" 
-          class="transition-colors"
-          :class="themeStore.isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-700 hover:text-gray-900'"
-        >
-          {{ $t('auth.login') }}
-        </RouterLink>
+        <RouterLink to="/login" class="link-primary font-medium">{{ $t('auth.login') }}</RouterLink>
       </p>
     </div>
   </div>

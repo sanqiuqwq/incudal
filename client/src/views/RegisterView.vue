@@ -9,6 +9,8 @@ import { translateError } from '@/utils/errorHandler'
 import { shouldRequireTurnstileForSendCode, shouldShowRegisterTurnstileWidget } from '@/utils/registerTurnstile'
 import TurnstileWidget from '@/components/TurnstileWidget.vue'
 import TermsOfServiceModal from '@/components/TermsOfServiceModal.vue'
+import AuroraBackground from '@/components/ui/AuroraBackground.vue'
+import BorderBeam from '@/components/ui/BorderBeam.vue'
 import api from '@/api'
 import { useBrand } from '@/composables/useBrand'
 
@@ -338,30 +340,22 @@ async function handleRegister(): Promise<void> {
 </script>
 
 <template>
-  <div 
-    class="min-h-screen flex items-center justify-center p-4"
-    :class="themeStore.isDark ? 'bg-[#0a0a0a]' : 'bg-gray-50'"
-  >
-    <div class="w-full max-w-sm">
-      <!-- Logo -->
-      <div class="text-center mb-8">
-        <img
-          :src="brand.brandLogoUrl"
-          :alt="brand.brandName"
-          class="w-16 h-16 mx-auto mb-2 rounded-xl"
-        />
-        <h2 
-          class="text-lg font-semibold mb-1"
-          :class="themeStore.isDark ? 'text-gray-100' : 'text-gray-900'"
-        >
-          {{ brand.brandName }}
-        </h2>
-        <p 
-          class="text-sm"
-          :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-600'"
-        >
-          {{ $t('auth.createAccount') }}
-        </p>
+  <div class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
+    <AuroraBackground intensity="subtle" />
+
+    <div class="relative z-10 w-full max-w-[26rem]">
+      <!-- 品牌区 -->
+      <div class="mb-8 text-center">
+        <div class="relative mx-auto mb-4 inline-flex">
+          <span class="absolute inset-0 rounded-2xl bg-aurora-gradient opacity-50 blur-xl"></span>
+          <img
+            :src="brand.brandLogoUrl"
+            :alt="brand.brandName"
+            class="relative h-14 w-14 rounded-2xl object-cover ring-1 ring-white/20"
+          />
+        </div>
+        <h2 class="text-lg font-semibold tracking-tight text-themed">{{ brand.brandName }}</h2>
+        <p class="mt-1.5 text-sm text-themed-muted">{{ $t('auth.createAccount') }}</p>
       </div>
 
       <!-- 注册成功 -->
@@ -393,7 +387,9 @@ async function handleRegister(): Promise<void> {
       </div>
 
       <!-- 注册表单 -->
-      <div v-else class="card p-6">
+      <div v-else class="relative overflow-hidden rounded-2xl">
+        <BorderBeam :duration="9" :size="1" />
+        <div class="card relative p-6">
         <form class="space-y-4" @submit.prevent="handleRegister">
           <div v-if="requireInviteCode">
             <label 
@@ -520,8 +516,7 @@ async function handleRegister(): Promise<void> {
               id="agree-terms"
               v-model="agreedToTerms"
               type="checkbox"
-              class="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-              :class="themeStore.isDark ? 'bg-gray-800 border-gray-600' : ''"
+              class="mt-1 h-4 w-4 rounded accent-brand-500 text-brand-500 focus:ring-brand-500"
             />
             <label 
               for="agree-terms" 
@@ -539,16 +534,20 @@ async function handleRegister(): Promise<void> {
             </label>
           </div>
 
-          <div v-if="error" class="text-sm text-red-500">{{ error }}</div>
+          <div
+            v-if="error"
+            class="rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-sm text-red-400"
+          >{{ error }}</div>
 
-          <button 
-            type="submit" 
-            :disabled="loading || (emailVerificationEnabled && !form.emailCode) || !agreedToTerms" 
+          <button
+            type="submit"
+            :disabled="loading || (emailVerificationEnabled && !form.emailCode) || !agreedToTerms"
             class="btn-primary w-full"
           >
             {{ loading ? $t('auth.creatingAccount') : $t('auth.createAccount') }}
           </button>
         </form>
+        </div>
       </div>
 
       <!-- 服务条款弹窗 -->
@@ -605,21 +604,16 @@ async function handleRegister(): Promise<void> {
         </Transition>
       </Teleport>
 
-      <p class="mt-6 text-center text-sm" :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-500'">
+      <p class="mt-6 text-center text-sm text-themed-muted">
         {{ $t('auth.hasAccount') }}
-        <RouterLink 
-          to="/login" 
-          class="transition-colors"
-          :class="themeStore.isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-700 hover:text-gray-900'"
-        >
+        <RouterLink to="/login" class="link-primary font-medium">
           {{ $t('auth.login') }}
         </RouterLink>
       </p>
 
       <!-- 主题切换 -->
       <button
-        class="fixed bottom-4 right-4 p-2 rounded-lg transition-colors"
-        :class="themeStore.isDark ? 'text-gray-500 hover:text-gray-300 hover:bg-gray-800' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200'"
+        class="fixed bottom-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--glass-border)] bg-[color:var(--glass)] text-themed-muted backdrop-blur transition-colors hover:text-themed"
         @click="themeStore.toggleTheme"
       >
         <svg v-if="themeStore.mode === 'dark'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

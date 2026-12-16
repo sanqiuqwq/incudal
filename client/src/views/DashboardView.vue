@@ -17,6 +17,9 @@ import InstanceDisplayIcon from '@/components/InstanceDisplayIcon.vue'
 import { getRandomFunnyQuote } from '@/data/funnyQuotes'
 import { freeSiteCopy } from '@/utils/freeSiteFun'
 import { getVipBadgeInlineStyle, normalizeVipBadgeStyle, type VipBadgeStyle } from '@/utils/vipBadge'
+import NumberTicker from '@/components/ui/NumberTicker.vue'
+import BorderBeam from '@/components/ui/BorderBeam.vue'
+import SpotlightCard from '@/components/ui/SpotlightCard.vue'
 
 // 为 KeepAlive include 匹配定义组件名称（必须在所有 import 之后）
 defineOptions({ name: 'DashboardView' })
@@ -461,8 +464,9 @@ function getInstanceRowClass(): string {
 
     <!-- 总览面板 -->
     <div class="grid gap-4">
-      <section class="dashboard-overview-card relative overflow-hidden rounded-lg border p-5 shadow-sm sm:p-6" :class="overviewShellClass">
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-sky-500/12 via-emerald-400/8 to-transparent"></div>
+      <section class="dashboard-overview-card spotlight-card relative overflow-hidden rounded-xl border p-5 shadow-sm sm:p-6" :class="overviewShellClass">
+        <BorderBeam :duration="11" :size="1" />
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-brand-500/20 via-aurora-cyan/10 to-transparent"></div>
         <div class="relative flex flex-col gap-4">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div class="min-w-0">
@@ -480,7 +484,9 @@ function getInstanceRowClass(): string {
                 </RouterLink>
               </div>
               <div class="mt-3 flex items-end gap-3">
-                <div class="text-5xl font-black leading-none text-themed sm:text-6xl">{{ stats.total }}</div>
+                <div class="text-5xl font-black leading-none text-themed sm:text-6xl">
+                  <NumberTicker :value="stats.total" />
+                </div>
                 <div class="pb-1 text-sm text-themed-muted">{{ t('dashboard.totalInstances') }}</div>
               </div>
             </div>
@@ -504,28 +510,35 @@ function getInstanceRowClass(): string {
               class="rounded-lg px-3 py-3"
               :class="item.className"
             >
-              <div class="text-xl font-black leading-none sm:text-2xl">{{ item.value }}</div>
+              <div class="text-xl font-black leading-none sm:text-2xl">
+                <NumberTicker :value="item.value" />
+              </div>
               <div class="mt-1 text-xs font-medium opacity-80">{{ item.label }}</div>
             </div>
             <div class="rounded-lg border px-3 py-3" :class="subtlePanelClass">
-              <div class="text-xl font-black leading-none text-themed sm:text-2xl">{{ instanceTypeStats.container }}</div>
+              <div class="text-xl font-black leading-none text-themed sm:text-2xl">
+                <NumberTicker :value="instanceTypeStats.container" />
+              </div>
               <div class="mt-1 text-xs font-medium text-themed-muted">{{ t('dashboard.containerInstances') }}</div>
             </div>
             <div class="rounded-lg border px-3 py-3" :class="subtlePanelClass">
-              <div class="text-xl font-black leading-none text-themed sm:text-2xl">{{ instanceTypeStats.vm }}</div>
+              <div class="text-xl font-black leading-none text-themed sm:text-2xl">
+                <NumberTicker :value="instanceTypeStats.vm" />
+              </div>
               <div class="mt-1 text-xs font-medium text-themed-muted">{{ t('dashboard.vmInstances') }}</div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="dashboard-overview-card relative overflow-hidden rounded-lg border p-5 shadow-sm sm:p-6" :class="overviewShellClass">
+      <SpotlightCard class="dashboard-overview-card relative overflow-hidden rounded-xl border p-5 shadow-sm sm:p-6" :class="overviewShellClass">
+        <BorderBeam :duration="13" :size="1" color-from="#22d3ee" color-to="#7c5cff" />
         <div class="relative flex h-full flex-col gap-5">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <div class="text-xs font-semibold uppercase text-themed-muted">{{ t('dashboard.accountOverview') }}</div>
               <div class="mt-3 break-all text-3xl font-black leading-none text-teal-600 dark:text-teal-300 sm:text-4xl">
-                {{ formatCurrency(balanceOverview.balance) }}
+                <NumberTicker :value="balanceOverview.balance" prefix="¥" :decimals="2" />
               </div>
               <div class="mt-2 text-sm text-themed-muted">{{ accountPanelHint }}</div>
             </div>
@@ -610,7 +623,7 @@ function getInstanceRowClass(): string {
             </div>
           </div>
         </div>
-      </section>
+      </SpotlightCard>
     </div>
     <!-- 实例列表 -->
     <div class="card overflow-hidden">
@@ -680,7 +693,7 @@ function getInstanceRowClass(): string {
           v-for="instance in recentInstances" 
           :key="instance.id"
           :to="`/instances/${instance.id}`"
-          class="group relative block overflow-hidden rounded-lg border p-3.5 transition-all duration-200 mb-3 last:mb-0 sm:p-4"
+          class="group spotlight-card relative block overflow-hidden rounded-xl border p-3.5 transition-all duration-200 mb-3 last:mb-0 hover:-translate-y-0.5 sm:p-4"
           :class="getInstanceRowClass()"
         >
           <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

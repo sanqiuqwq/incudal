@@ -5,6 +5,10 @@ import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
 import { useThemeStore } from '@/stores/theme'
 import TurnstileWidget from '@/components/TurnstileWidget.vue'
+import AuroraBackground from '@/components/ui/AuroraBackground.vue'
+import BorderBeam from '@/components/ui/BorderBeam.vue'
+import Meteors from '@/components/ui/Meteors.vue'
+import GradientText from '@/components/ui/GradientText.vue'
 import { getSafeRedirectUrl } from '@/utils/validation'
 import api from '@/api'
 import { useBrand } from '@/composables/useBrand'
@@ -170,203 +174,168 @@ function getProviderInfo(provider: string): ProviderInfo {
 </script>
 
 <template>
-  <div 
-    class="min-h-screen flex items-center justify-center p-4"
-    :class="themeStore.isDark ? 'bg-[#0a0a0a]' : 'bg-gray-50'"
-  >
-    <div class="w-full max-w-sm">
-      <!-- Logo -->
-      <div class="text-center mb-8">
-        <img
-          :src="brand.brandLogoUrl"
-          :alt="brand.brandName"
-          class="w-16 h-16 mx-auto mb-2 rounded-xl"
-        />
-        <h2 
-          class="text-lg font-semibold mb-1"
-          :class="themeStore.isDark ? 'text-gray-100' : 'text-gray-900'"
-        >
-          {{ brand.brandName }}
+  <div class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
+    <!-- 极光背景 + 流星 -->
+    <AuroraBackground />
+    <Meteors :number="12" />
+
+    <div class="relative z-10 w-full max-w-[26rem]">
+      <!-- 品牌区 -->
+      <div class="mb-8 text-center">
+        <div class="relative mx-auto mb-4 inline-flex">
+          <span class="absolute inset-0 rounded-2xl bg-aurora-gradient opacity-60 blur-xl"></span>
+          <img
+            :src="brand.brandLogoUrl"
+            :alt="brand.brandName"
+            class="relative h-16 w-16 rounded-2xl object-cover ring-1 ring-white/20"
+          />
+        </div>
+        <h2 class="text-xl font-semibold tracking-tight">
+          <GradientText animate>{{ brand.brandName }}</GradientText>
         </h2>
-        <p 
-          class="text-sm"
-          :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-600'"
-        >
-          {{ $t('auth.loginTo') }}
-        </p>
+        <p class="mt-1.5 text-sm text-themed-muted">{{ $t('auth.loginTo') }}</p>
       </div>
 
-      <!-- 登录表单 -->
-      <div class="card p-6">
-        <form class="space-y-4" @submit.prevent="handleLogin">
-          <div>
-            <label 
-              class="block text-sm mb-1.5"
-              :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-600'"
-            >{{ $t('auth.usernameOrEmail') }}</label>
-            <input
-              v-model="username"
-              type="text"
-              class="input"
-              :placeholder="$t('auth.usernameOrEmailPlaceholder')"
-              autocomplete="username"
-            />
-          </div>
+      <!-- 登录表单：玻璃卡片 + 流动描边 -->
+      <div class="relative overflow-hidden rounded-2xl">
+        <BorderBeam :duration="8" :size="1" />
+        <div class="card relative p-6">
+          <form class="space-y-4" @submit.prevent="handleLogin">
+            <div>
+              <label class="mb-1.5 block text-sm text-themed-secondary">{{ $t('auth.usernameOrEmail') }}</label>
+              <input
+                v-model="username"
+                type="text"
+                class="input"
+                :placeholder="$t('auth.usernameOrEmailPlaceholder')"
+                autocomplete="username"
+              />
+            </div>
 
-          <div>
-            <label 
-              class="block text-sm mb-1.5"
-              :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-600'"
-            >{{ $t('auth.password') }}</label>
-            <input
-              v-model="password"
-              type="password"
-              class="input"
-              :placeholder="$t('auth.passwordPlaceholder')"
-              autocomplete="current-password"
-            />
-          </div>
+            <div>
+              <label class="mb-1.5 block text-sm text-themed-secondary">{{ $t('auth.password') }}</label>
+              <input
+                v-model="password"
+                type="password"
+                class="input"
+                :placeholder="$t('auth.passwordPlaceholder')"
+                autocomplete="current-password"
+              />
+            </div>
 
-          <!-- 2FA 验证码输入（始终显示，可选） -->
-          <div>
-            <!-- TOTP 验证码 -->
-            <div v-if="!useRecoveryCode">
-              <label 
-                class="block text-sm mb-1.5"
-                :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-600'"
+            <!-- 2FA 验证码输入（始终显示，可选） -->
+            <div>
+              <!-- TOTP 验证码 -->
+              <div v-if="!useRecoveryCode">
+                <label class="mb-1.5 block text-sm text-themed-secondary">
+                  {{ $t('auth.twoFactorCode') }}
+                  <span class="ml-2 text-xs text-themed-muted">({{ $t('auth.twoFactorOptional') }})</span>
+                </label>
+                <input
+                  v-model="totpCode"
+                  type="text"
+                  maxlength="6"
+                  class="input tracking-[0.3em]"
+                  :placeholder="$t('auth.twoFactorCodePlaceholder')"
+                  autocomplete="one-time-code"
+                />
+                <p class="mt-1 text-xs text-themed-muted">{{ $t('auth.twoFactorOptionalHint') }}</p>
+              </div>
+              <!-- 恢复码 -->
+              <div v-else>
+                <label class="mb-1.5 block text-sm text-themed-secondary">{{ $t('auth.recoveryCode') }}</label>
+                <input
+                  v-model="recoveryCode"
+                  type="text"
+                  class="input"
+                  :placeholder="$t('auth.recoveryCodePlaceholder')"
+                />
+                <p class="mt-1 text-xs text-themed-muted">{{ $t('auth.recoveryCodeHint') }}</p>
+              </div>
+              <!-- 切换按钮 -->
+              <button
+                type="button"
+                class="link mt-2 text-xs"
+                @click="useRecoveryCode = !useRecoveryCode; totpCode = ''; recoveryCode = ''"
               >
-                {{ $t('auth.twoFactorCode') }}
-                <span class="ml-2 text-xs" :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-400'">
-                  ({{ $t('auth.twoFactorOptional') }})
-                </span>
-              </label>
-              <input
-                v-model="totpCode"
-                type="text"
-                maxlength="6"
-                class="input"
-                :placeholder="$t('auth.twoFactorCodePlaceholder')"
-                autocomplete="one-time-code"
-              />
-              <p class="text-xs mt-1" :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-500'">
-                {{ $t('auth.twoFactorOptionalHint') }}
-              </p>
+                {{ useRecoveryCode ? $t('auth.useTotpCode') : $t('auth.useRecoveryCode') }}
+              </button>
             </div>
-            <!-- 恢复码 -->
-            <div v-else>
-              <label 
-                class="block text-sm mb-1.5"
-                :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-600'"
-              >{{ $t('auth.recoveryCode') }}</label>
-              <input
-                v-model="recoveryCode"
-                type="text"
-                class="input"
-                :placeholder="$t('auth.recoveryCodePlaceholder')"
-              />
-              <p class="text-xs mt-1" :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-500'">
-                {{ $t('auth.recoveryCodeHint') }}
-              </p>
-            </div>
-            <!-- 切换按钮 -->
-            <button
-              type="button"
-              class="text-xs mt-2 transition-colors"
-              :class="themeStore.isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-800'"
-              @click="useRecoveryCode = !useRecoveryCode; totpCode = ''; recoveryCode = ''"
+
+            <!-- Turnstile 验证 -->
+            <TurnstileWidget
+              v-if="turnstileEnabled && turnstileSiteKey"
+              ref="turnstileRef"
+              v-model="turnstileToken"
+              :site-key="turnstileSiteKey"
+              :theme="themeStore.isDark ? 'dark' : 'light'"
+              @expire="onTurnstileExpire"
+            />
+
+            <!-- 错误提示 -->
+            <div
+              v-if="error"
+              class="flex items-start gap-2 rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-sm text-red-400"
             >
-              {{ useRecoveryCode ? $t('auth.useTotpCode') : $t('auth.useRecoveryCode') }}
-            </button>
-          </div>
-
-          <!-- Turnstile 验证 -->
-          <TurnstileWidget
-            v-if="turnstileEnabled && turnstileSiteKey"
-            ref="turnstileRef"
-            v-model="turnstileToken"
-            :site-key="turnstileSiteKey"
-            :theme="themeStore.isDark ? 'dark' : 'light'"
-            @expire="onTurnstileExpire"
-          />
-
-          <!-- 错误提示 -->
-          <div v-if="error" class="text-sm text-red-500">
-            {{ error }}
-          </div>
-
-          <button
-            type="submit"
-            :disabled="loading"
-            class="btn-primary w-full"
-          >
-            {{ loading ? $t('auth.loggingIn') : $t('auth.continue') }}
-          </button>
-        </form>
-
-        <!-- OAuth Quick Login -->
-        <div v-if="oauthProviders.length > 0" class="mt-6">
-          <div class="relative">
-            <div class="absolute inset-0 flex items-center">
-              <div 
-                class="w-full border-t"
-                :class="themeStore.isDark ? 'border-gray-800' : 'border-gray-200'"
-              ></div>
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+              <span>{{ error }}</span>
             </div>
-            <div class="relative flex justify-center text-sm">
-              <span 
-                class="px-2"
-                :class="themeStore.isDark ? 'bg-gray-900 text-gray-500' : 'bg-white text-gray-500'"
-              >{{ $t('auth.orUse') }}</span>
-            </div>
-          </div>
 
-          <div class="mt-4 grid gap-3" :class="oauthProviders.length > 1 ? 'grid-cols-2' : 'grid-cols-1'">
             <button
-              v-for="provider in oauthProviders"
-              :key="provider"
-              :class="[
-                'flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                getProviderInfo(provider).bgClass,
-                getProviderInfo(provider).textClass
-              ]"
-              @click="loginWithOAuth(provider)"
+              type="submit"
+              :disabled="loading"
+              class="btn-primary w-full"
             >
-              <span v-html="getProviderInfo(provider).icon"></span>
-              {{ getProviderInfo(provider).name }}
+              <svg v-if="loading" class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" />
+                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z" />
+              </svg>
+              {{ loading ? $t('auth.loggingIn') : $t('auth.continue') }}
             </button>
+          </form>
+
+          <!-- OAuth 快捷登录 -->
+          <div v-if="oauthProviders.length > 0" class="mt-6">
+            <div class="relative">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-[color:var(--border-color)]"></div>
+              </div>
+              <div class="relative flex justify-center text-xs">
+                <span class="px-2 text-themed-muted" style="background-color: var(--bg-secondary)">{{ $t('auth.orUse') }}</span>
+              </div>
+            </div>
+
+            <div class="mt-4 grid gap-3" :class="oauthProviders.length > 1 ? 'grid-cols-2' : 'grid-cols-1'">
+              <button
+                v-for="provider in oauthProviders"
+                :key="provider"
+                :class="[
+                  'flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0',
+                  getProviderInfo(provider).bgClass,
+                  getProviderInfo(provider).textClass
+                ]"
+                @click="loginWithOAuth(provider)"
+              >
+                <span v-html="getProviderInfo(provider).icon"></span>
+                {{ getProviderInfo(provider).name }}
+              </button>
+            </div>
+
+            <p class="mt-3 text-center text-xs text-themed-muted">{{ $t('auth.oauthBindHint') }}</p>
           </div>
-          
-          <p 
-            class="mt-3 text-xs text-center"
-            :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-500'"
-          >
-            {{ $t('auth.oauthBindHint') }}
-          </p>
         </div>
       </div>
 
       <div class="mt-6 space-y-2 text-center text-sm">
-        <p v-if="registrationEnabled" :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-500'">
+        <p v-if="registrationEnabled" class="text-themed-muted">
           {{ $t('auth.noAccount') }}
-          <RouterLink 
-            to="/register" 
-            class="transition-colors"
-            :class="themeStore.isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-700 hover:text-gray-900'"
-          >
-            {{ $t('auth.register') }}
-          </RouterLink>
+          <RouterLink to="/register" class="link-primary font-medium">{{ $t('auth.register') }}</RouterLink>
         </p>
-        <p v-else :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-500'">
-          {{ $t('auth.registrationClosedShort') }}
-        </p>
-        <p :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-500'">
-          <RouterLink 
-            to="/forgot-password" 
-            class="transition-colors"
-            :class="themeStore.isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-700 hover:text-gray-900'"
-          >
-            {{ $t('auth.forgotPasswordLink') }}
-          </RouterLink>
+        <p v-else class="text-themed-muted">{{ $t('auth.registrationClosedShort') }}</p>
+        <p class="text-themed-muted">
+          <RouterLink to="/forgot-password" class="link-primary font-medium">{{ $t('auth.forgotPasswordLink') }}</RouterLink>
         </p>
       </div>
 
@@ -375,8 +344,7 @@ function getProviderInfo(provider: string): ProviderInfo {
         <a
           v-if="contactEmailHref"
           :href="contactEmailHref"
-          class="p-2 rounded-lg transition-colors"
-          :class="themeStore.isDark ? 'text-gray-500 hover:text-gray-300 hover:bg-gray-800' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200'"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--glass-border)] bg-[color:var(--glass)] text-themed-muted backdrop-blur transition-colors hover:text-themed"
           :title="$t('auth.contactEmail')"
           :aria-label="$t('auth.contactEmail')"
         >
@@ -391,8 +359,7 @@ function getProviderInfo(provider: string): ProviderInfo {
         </a>
 
         <button
-          class="p-2 rounded-lg transition-colors"
-          :class="themeStore.isDark ? 'text-gray-500 hover:text-gray-300 hover:bg-gray-800' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200'"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--glass-border)] bg-[color:var(--glass)] text-themed-muted backdrop-blur transition-colors hover:text-themed"
           :title="themeStore.mode === 'dark' ? $t('theme.dark') : themeStore.mode === 'light' ? $t('theme.light') : $t('theme.system')"
           @click="themeStore.toggleTheme"
         >
